@@ -1,0 +1,84 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="unit_types_search">
+            <field name="name">unit types search</field>
+            <field name="model">leo.unit.type</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                    <separator/>
+                    <filter string="Commercial Units"
+                            name="commercial_unit"
+                            domain="[('commercial_unit', '=', True)]"
+                            help="Commercial Units"/>
+                     <filter string="Non-Commercial Units"
+                            name="commercial_unit"
+                            domain="[('commercial_unit', '=', False)]"
+                            help="Non Commercial Units"/>
+                </search>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="unit_types_list">
+            <field name="name">unit types list</field>
+            <field name="model">leo.unit.type</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Amenities">
+                    <field name="name"/>
+                    <field name="rent_per_month"/>
+                    <field name="initial_deposit"/>
+                    <field name="commercial_unit"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="unit_types_form">
+            <field name="name">unit types form</field>
+            <field name="model">leo.unit.type</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Idea form">
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="commercial_unit"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="rent_per_month"/>
+                        </group>
+                        <group>
+                            <field name="initial_deposit"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="unit_types_list_action">
+            <field name="name">Unit Types</field>
+            <field name="res_model">leo.unit.type</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add unit types here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Unit Types"
+                  id="main_unit_types_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/unit_types.png"
+                  action="unit_types_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>

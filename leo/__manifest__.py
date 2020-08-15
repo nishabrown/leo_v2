@@ -27,7 +27,8 @@
         'views/amenities.xml',
         'views/users.xml',
         'views/dashboard.xml',
-        'views/hide_menus.xml'
+        'views/hide_menus.xml',
+        'views/unit_types.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
