@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <record model="leo.amenity" id="wifi_available">
+            <field name="name">Wi-Fi Available</field>
+            <field name="type">Tech
+            </field>
+        </record>
+
+    </data>
+</odoo>
