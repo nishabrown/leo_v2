@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <!-- top level menu: no parent -->
+        <menuitem name="Users"
+                  id="users_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/users.png"
+                  action="base.action_res_users"
+                  groups="leo_manager"/>
+    </data>
+</odoo>

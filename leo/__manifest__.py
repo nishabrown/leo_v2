@@ -21,10 +21,15 @@
     'data': [
         'data/amenities.xml',
         'security/ir.model.access.csv',
+        'security/security.xml',
         'views/views.xml',
         'views/templates.xml',
-        'views/amenities.xml'
+        'views/amenities.xml',
+        'views/users.xml',
+        'views/dashboard.xml',
+        'views/hide_menus.xml'
     ],
+    'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

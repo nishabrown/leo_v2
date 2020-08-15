@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <!-- top level menu: no parent -->
+
+        <menuitem id="base.menu_board_root" name="Dashboard" sequence="1"
+                  web_icon="leo,static/description/dashboard.png"
+                  groups="leo_manager"/>
+
+    </data>
+</odoo>

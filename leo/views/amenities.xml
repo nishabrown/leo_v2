@@ -26,11 +26,10 @@
 
         <!-- top level menu: no parent -->
         <menuitem name="Amenities"
-        id="main_amenities_menu"
-        sequence="4"
-        web_icon="contacts,static/description/icon.png"
-        groups="base.group_user,base.group_partner_manager"/>
-
-        <menuitem parent="main_amenities_menu" id="amenities_menu" name="Amenities" action="amenities_list_action"/>
+                  id="main_amenities_menu"
+                  sequence="4"
+                  web_icon="leo,static/description/amenities.png"
+                  action="amenities_list_action"
+                  groups="leo_manager"/>
     </data>
 </odoo>

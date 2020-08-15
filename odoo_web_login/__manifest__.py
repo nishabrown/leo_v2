@@ -26,9 +26,6 @@
     'summary': 'The new configurable Odoo Web Login Screen',
     'version': '13.0.1.0',
     'category': 'Website',
-    'summary': """
-The new configurable Odoo Web Login Screen
-""",
     'author': "Xao Xao Digital CO.,LTD",
     'website': "https://www.xaoxao.vn",
     'license': 'AGPL-3',

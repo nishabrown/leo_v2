@@ -1,0 +1,5 @@
+<odoo>
+    <record id="leo_manager" model="res.groups">
+        <field name="name">Leo / Manager</field>
+    </record>
+</odoo>

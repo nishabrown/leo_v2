@@ -1,9 +1,38 @@
 <odoo>
-    <data>
+    <data noupdate="1">
         <record model="leo.amenity" id="wifi_available">
             <field name="name">Wi-Fi Available</field>
-            <field name="type">Tech
-            </field>
+            <field name="type">Tech</field>
+        </record>
+
+        <record model="leo.amenity" id="pets_allowed">
+            <field name="name">Pets Allowed</field>
+            <field name="type">Pets</field>
+        </record>
+
+        <record model="leo.amenity" id="Spacious_parking_available">
+            <field name="name">Spacious parking available</field>
+            <field name="type">Parking</field>
+        </record>
+
+        <record model="leo.amenity" id="security">
+            <field name="name">Security guaranteed with guards 24-7 available and locked gates</field>
+            <field name="type">Security</field>
+        </record>
+
+        <record model="leo.amenity" id="swimming">
+            <field name="name">Swimming pool available</field>
+            <field name="type">recreation</field>
+        </record>
+
+        <record model="leo.amenity" id="balcony">
+            <field name="name">Balcony or patio</field>
+            <field name="type">Unit</field>
+        </record>
+
+        <record model="leo.amenity" id="air_conditioning">
+            <field name="name">Air Conditioning</field>
+            <field name="type">Unit</field>
         </record>
 
     </data>

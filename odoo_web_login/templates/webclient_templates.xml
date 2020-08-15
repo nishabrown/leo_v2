@@ -11,7 +11,13 @@
    		<xpath expr="//t[@t-set='body_classname']" position="after">
 			<t t-set="body_classname" t-value="''"/>
    		</xpath>
-   		
+   		<xpath expr="//div/div/div[2]" position="replace">
+            <div class="text-center" t-if="not disable_footer">
+                <a href="https://leo-realtors.co.ke/" target="_blank">©
+                    <span>leo realtors</span>
+                </a>
+            </div>
+        </xpath>
    		<xpath expr="//div[hasclass('container')]" position="attributes">
    			<attribute name="class">body_login</attribute>
    		</xpath>

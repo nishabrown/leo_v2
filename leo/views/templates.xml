@@ -1,24 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-<!--
-        <template id="listing">
-          <ul>
-            <li t-foreach="objects" t-as="object">
-              <a t-attf-href="#{ root }/objects/#{ object.id }">
-                <t t-esc="object.display_name"/>
-              </a>
-            </li>
-          </ul>
+        <!--Change login title-->
+        <template id="login_custom_title"
+                  name="LoginTitle"
+                  inherit_id="web.layout">
+            <xpath expr="//title" position="replace">
+                <title>Leo Realtors</title>
+            </xpath>
+            <xpath expr="//link[@type='image/x-icon']" position="replace">
+                <link type="image/x-icon" rel="shortcut icon"
+                      t-att-href="'/leo/static/description/favicon.png'"/>
+            </xpath>
         </template>
-        <template id="object">
-          <h1><t t-esc="object.display_name"/></h1>
-          <dl>
-            <t t-foreach="object._fields" t-as="field">
-              <dt><t t-esc="field"/></dt>
-              <dd><t t-esc="object[field]"/></dd>
-            </t>
-          </dl>
+
+        <template id="custom_title" name="custom_tile" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <script type="text/javascript" src="/leo/static/src/js/crash_manager.js"></script>
+                <script type="text/javascript" src="/leo/static/src/js/title.js"></script>
+            </xpath>
         </template>
--->
+
     </data>
 </odoo>
