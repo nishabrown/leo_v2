@@ -19,16 +19,17 @@
 
     # always loaded
     'data': [
-        'data/amenities.xml',
-        'security/ir.model.access.csv',
         'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/amenities.xml',
         'views/views.xml',
         'views/templates.xml',
         'views/amenities.xml',
         'views/users.xml',
         'views/dashboard.xml',
         'views/hide_menus.xml',
-        'views/unit_types.xml'
+        'views/unit_types.xml',
+        'views/buildings.xml',
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
