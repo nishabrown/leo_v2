@@ -1,6 +1,15 @@
 from odoo import models, fields
 
 
+class BuildingCommission(models.Model):
+    _name = "leo.building.commission"
+    _description = "Commissions per different unit types in the building"
+
+    name = fields.Float(string='Commission', digits=(5, 2), required=True)
+    unit_type_id = fields.Many2one('leo.unit.type', string='Unit Type', required=True)
+    building_id = fields.Many2one('leo.building', string='Building', required=True)
+
+
 class Building(models.Model):
     _name = "leo.building"
     _description = "Managed buildings"
@@ -23,3 +32,4 @@ class Building(models.Model):
     water_deposit = fields.Float(string='Water Deposit')
     notice_period_in_weeks = fields.Integer(string='Contract Termination Notice In Weeks')
     income_payment_balance = fields.Float(string='Income Payment Balance')
+    building_commission_ids = fields.One2many('leo.building.commission', 'building_id', 'Commissions')

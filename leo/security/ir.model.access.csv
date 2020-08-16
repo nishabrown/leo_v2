@@ -2,3 +2,4 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_amenities,leo.amenities,model_leo_amenity,leo_manager,1,1,1,1
 access_unit_types,leo.unit.type,model_leo_unit_type,leo_manager,1,1,1,1
 access_buildings,leo.building,model_leo_building,leo_manager,1,1,1,1
+access_buildings_commissions,leo.building.commission,model_leo_building_commission,leo_manager,1,1,1,1

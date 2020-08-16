@@ -100,6 +100,17 @@
                             <field name="bank_branch"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Commissions">
+                            <field name="building_commission_ids" widget="one2many_list"
+                                   options="{'create_text': 'Add Commission'}">
+                                <tree editable="bottom">
+                                <field name="unit_type_id"/>
+                                <field name="name"/>
+                            </tree>
+                            </field>
+                        </page>
+                    </notebook>
                 </form>
             </field>
         </record>
