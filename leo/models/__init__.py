@@ -3,3 +3,4 @@
 from . import amenity
 from . import unit_type
 from . import building
+from . import unit

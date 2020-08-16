@@ -30,7 +30,8 @@
         'views/hide_menus.xml',
         'views/unit_types.xml',
         'views/buildings.xml',
-        'views/logs.xml'
+        'views/logs.xml',
+        'views/units.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode

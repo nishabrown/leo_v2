@@ -1,0 +1,82 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="units_search">
+            <field name="name">Units search</field>
+            <field name="model">leo.unit</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                    <field name="unit_type_id"/>
+                    <field name="building_id"/>
+                </search>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="units_list">
+            <field name="name">units list</field>
+            <field name="model">leo.unit</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Units">
+                    <field name="name"/>
+                    <field name="building_id"/>
+                    <field name="unit_type_id"/>
+                    <field name="status"/>
+                    <field name="active_tenant_name"/>
+                    <field name="number_of_bedrooms"/>
+                    <field name="number_of_bathrooms"/>
+                    <field name="rent_per_month"/>
+                    <field name="initial_deposit"/>
+                    <field name="commercial"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="units_form">
+            <field name="name">units form</field>
+            <field name="model">leo.unit</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Unit form">
+                    <group>
+                        <group>
+                            <field name="building_id"/>
+                            <field name="name"/>
+                            <field name="rent_per_month"/>
+                            <field name="number_of_bedrooms"/>
+                            <field name="commercial"/>
+                        </group>
+                        <group>
+                            <field name="unit_type_id"/>
+                            <field name="space_in_metre_squared"/>
+                            <field name="initial_deposit"/>
+                            <field name="number_of_bathrooms"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="units_list_action">
+            <field name="name">Units</field>
+            <field name="res_model">leo.unit</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add units here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Units"
+                  id="main_units_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/units.png"
+                  action="units_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>
