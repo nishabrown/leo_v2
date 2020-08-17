@@ -1,0 +1,137 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="buildings_search">
+            <field name="name">Buildings search</field>
+            <field name="model">leo.building</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                    <field name="plot_number"/>
+                    <field name="location"/>
+                    <field name="landlord_name"/>
+                    <field name="landlord_mobile"/>
+                    <field name="caretaker_name"/>
+                    <field name="caretaker_mobile"/>
+                    <field name="guard_name"/>
+                    <field name="guard_mobile"/>
+                    <field name="account_name"/>
+                    <field name="account_number"/>
+                    <field name="bank"/>
+                    <field name="bank_branch"/>
+                </search>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="buildings_list">
+            <field name="name">buildings list</field>
+            <field name="model">leo.building</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Buildings">
+                    <field name="name"/>
+                    <field name="plot_number"/>
+                    <field name="location"/>
+                    <field name="landlord_name"/>
+                    <field name="landlord_mobile"/>
+                    <field name="caretaker_name"/>
+                    <field name="caretaker_mobile"/>
+                    <field name="guard_name"/>
+                    <field name="guard_mobile"/>
+                    <field name="account_name"/>
+                    <field name="account_number"/>
+                    <field name="bank"/>
+                    <field name="bank_branch"/>
+                    <field name="rent_due_date"/>
+                    <field name="penalty"/>
+                    <field name="water_deposit"/>
+                    <field name="notice_period_in_weeks"/>
+                    <field name="income_payment_balance"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="buildings_form">
+            <field name="name">buildings form</field>
+            <field name="model">leo.building</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Building form">
+                    <group string="Basic Details">
+                        <group>
+                            <field name="name"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="plot_number"/>
+                        </group>
+                    </group>
+                    <group string="Contacts Details">
+                        <group>
+                            <field name="landlord_name"/>
+                            <field name="caretaker_name"/>
+                            <field name="guard_name"/>
+                        </group>
+                        <group>
+                            <field name="landlord_mobile"/>
+                            <field name="caretaker_mobile"/>
+                            <field name="guard_mobile"/>
+                        </group>
+                    </group>
+                    <group string="Rental Details">
+                        <group>
+                            <field name="rent_due_date"/>
+                            <field name="water_deposit"/>
+                        </group>
+                        <group>
+                            <field name="penalty"/>
+                            <field name="notice_period_in_weeks"/>
+                        </group>
+                    </group>
+                    <group string="Bank Details">
+                        <group>
+                            <field name="account_name"/>
+                            <field name="bank"/>
+                        </group>
+                        <group>
+                            <field name="account_number"/>
+                            <field name="bank_branch"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Commissions">
+                            <field name="building_commission_ids" widget="one2many_list"
+                                   options="{'create_text': 'Add Commission'}">
+                                <tree editable="bottom">
+                                <field name="unit_type_id"/>
+                                <field name="name"/>
+                            </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="buildings_list_action">
+            <field name="name">Buildings</field>
+            <field name="res_model">leo.building</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add buildings here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Buildings"
+                  id="main_buildings_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/buildings.png"
+                  action="buildings_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>
