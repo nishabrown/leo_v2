@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class Tenant(models.Model):
@@ -10,14 +10,14 @@ class Tenant(models.Model):
     email = fields.Char()
     tel = fields.Char()
     marital_status = fields.Selection([
-            ('single', 'Single'),
-            ('married', 'Married'),
-            ('divorced', 'Divorced'),
-            ('widowed', 'Widowed'),
-            ('separated', 'Separated'),
-            ('registered', 'Registered'),
-            ('partnership', 'Partnership')
-        ])
+        ('single', 'Single'),
+        ('married', 'Married'),
+        ('divorced', 'Divorced'),
+        ('widowed', 'Widowed'),
+        ('separated', 'Separated'),
+        ('registered', 'Registered'),
+        ('partnership', 'Partnership')
+    ])
     no_of_children = fields.Integer(string="No. of Children")
     nationality = fields.Char()
     Physical_address = fields.Char(string="Physical address")
@@ -36,3 +36,17 @@ class Tenant(models.Model):
     pin_number = fields.Char(string="Pin Number")
     business_industry = fields.Char(string="Industry")
     type = fields.Selection([('individual', 'Individual'), ('business', 'Business')])
+    commercial = fields.Boolean(default=False, related="unit_id.commercial")
+    show_unit = fields.Boolean()
+    show_type = fields.Boolean()
+
+    @api.onchange('building_id')
+    def _onchange_building_id(self):
+        if self.building_id:
+            self.show_unit = True
+        return {'domain': {'unit_id': [('building_id', '=', self.building_id.id)]}}
+
+    @api.onchange('unit_id')
+    def _onchange_unit_id(self):
+        if self.unit_id:
+            self.show_type = True

@@ -31,7 +31,8 @@
         'views/unit_types.xml',
         'views/buildings.xml',
         'views/logs.xml',
-        'views/units.xml'
+        'views/units.xml',
+        'views/tenants.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
