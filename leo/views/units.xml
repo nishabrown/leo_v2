@@ -10,6 +10,22 @@
                     <field name="name"/>
                     <field name="unit_type_id"/>
                     <field name="building_id"/>
+                     <filter string="Commercial Units"
+                            name="commercial_unit"
+                            domain="[('commercial', '=', True)]"
+                            help="Commercial Units"/>
+                     <filter string="Non-Commercial Units"
+                            name="commercial_unit"
+                            domain="[('commercial', '=', False)]"
+                            help="Non Commercial Units"/>
+                     <filter string="Available Units"
+                            name="active_units"
+                            domain="[('active_tenant_id', '=', None)]"
+                            help="Available Units"/>
+                     <filter string="Occupied Units"
+                            name="occupied"
+                            domain="[('active_tenant_id', '!=', None)]"
+                            help="Occupied Units"/>
                 </search>
             </field>
         </record>

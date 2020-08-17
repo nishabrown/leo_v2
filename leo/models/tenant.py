@@ -9,9 +9,15 @@ class Tenant(models.Model):
     id_no = fields.Char()
     email = fields.Char()
     tel = fields.Char()
-    marital_status = fields.Selection(
-        ['single', 'married', 'divorced', 'widowed', 'separated', 'registered partnership']
-    )
+    marital_status = fields.Selection([
+            ('single', 'Single'),
+            ('married', 'Married'),
+            ('divorced', 'Divorced'),
+            ('widowed', 'Widowed'),
+            ('separated', 'Separated'),
+            ('registered', 'Registered'),
+            ('partnership', 'Partnership')
+        ])
     no_of_children = fields.Integer(string="No. of Children")
     nationality = fields.Char()
     Physical_address = fields.Char(string="Physical address")
@@ -29,4 +35,4 @@ class Tenant(models.Model):
     rent_balance = fields.Float(digits=(10, 2))
     pin_number = fields.Char(string="Pin Number")
     business_industry = fields.Char(string="Industry")
-    type = fields.Selection(['individual', 'business'])
+    type = fields.Selection([('individual', 'Individual'), ('business', 'Business')])
