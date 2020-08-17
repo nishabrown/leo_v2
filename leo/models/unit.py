@@ -25,3 +25,10 @@ class Unit(models.Model):
                 record.status = "Available"
             else:
                 record.status = "Occupied"
+
+    @api.onchange('unit_type_id')
+    def _onchange_unit_type(self):
+        unit_type = self.unit_type_id
+        self.commercial = unit_type.commercial_unit
+        self.rent_per_month = unit_type.rent_per_month
+        self.initial_deposit = unit_type.initial_deposit
