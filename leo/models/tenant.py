@@ -1,4 +1,10 @@
+from datetime import datetime
+
 from odoo import models, fields, api
+
+MONTHS = [('1', 'January'), ('2', 'February'), ('3', 'March'), ('4', 'April'), ('5', 'May'), ('6', 'June'),
+          ('7', 'July'),
+          ('8', 'August'), ('9', 'September'), ('10', 'October'), ('11', 'November'), ('12', 'December'), ]
 
 
 class Tenant(models.Model):
@@ -35,10 +41,18 @@ class Tenant(models.Model):
     rent_balance = fields.Float(digits=(10, 2))
     pin_number = fields.Char(string="Pin Number")
     business_industry = fields.Char(string="Industry")
-    type = fields.Selection([('individual', 'Individual'), ('business', 'Business')])
+    type = fields.Selection([('individual', 'Individual'), ('business', 'Business')], default='individual')
     commercial = fields.Boolean(default=False, related="unit_id.commercial")
     show_unit = fields.Boolean()
     show_type = fields.Boolean()
+    # initial payment period
+    from_month = fields.Selection(selection=MONTHS, string='Month', default=str(datetime.now().month))
+
+    from_year = fields.Char(string='Year', default=str(datetime.now().year))
+
+    to_month = fields.Selection(selection=MONTHS, string='Month', default=str(datetime.now().month))
+
+    to_year = fields.Char(string='Year', default=str(datetime.now().year))
 
     @api.onchange('building_id')
     def _onchange_building_id(self):

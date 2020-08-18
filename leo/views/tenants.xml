@@ -37,6 +37,55 @@
                             <field name="type" widget="radio" attrs="{'invisible': [('show_type', '=', False)]}"/>
                         </group>
                     </group>
+                    <group>
+                        <group>
+                            <field name="paid_deposit"/>
+                        </group>
+                        <group>
+                            <field name="rent_balance"/>
+                        </group>
+                    </group>
+                    <group string="Period" attrs="{'invisible': [('type', '=', 'individual')]}">
+                        <group string="From">
+                            <field name="from_month"/>
+                            <field name="from_year"/>
+                        </group>
+                        <group string="To">
+                            <field name="to_month"/>
+                            <field name="to_year"/>
+                        </group>
+                    </group>
+                    <group string="Basic Details">
+                        <group>
+                            <field name="name"/>
+                            <field name="marital_status" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                            <field name="Physical_address" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                        </group>
+                        <group>
+                            <field name="id_no" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                            <field name="pin_number" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                            <field name="no_of_children" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                        </group>
+                    </group>
+                    <group string="Contact Details" attrs="{'invisible': [('type', '=', 'business')]}">
+                        <group>
+                            <field name="email"/>
+                            <field name="Physical_address"/>
+                        </group>
+                        <group>
+                            <field name="tel"/>
+                            <field name="nationality"/>
+                        </group>
+                    </group>
+                    <group string="Work Details">
+                        <group>
+                            <field name="place_of_work" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                            <field name="business_industry" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                        </group>
+                        <group attrs="{'invisible': [('type', '=', 'business')]}">
+                            <field name="position"/>
+                        </group>
+                    </group>
                 </form>
             </field>
         </record>
