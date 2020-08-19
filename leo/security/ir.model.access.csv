@@ -5,3 +5,4 @@ access_buildings,leo.building,model_leo_building,leo_manager,1,1,1,1
 access_buildings_commissions,leo.building.commission,model_leo_building_commission,leo_manager,1,1,1,1
 access_units,leo.units,model_leo_unit,leo_manager,1,1,1,1
 access_tenants,leo.tenants,model_leo_tenant,leo_manager,1,1,1,1
+access_tenants_contacts,leo.tenants.contacts,model_leo_tenant_contact,leo_manager,1,1,1,1

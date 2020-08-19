@@ -7,6 +7,16 @@ MONTHS = [('1', 'January'), ('2', 'February'), ('3', 'March'), ('4', 'April'), (
           ('8', 'August'), ('9', 'September'), ('10', 'October'), ('11', 'November'), ('12', 'December'), ]
 
 
+class Contact(models.Model):
+    _name = 'leo.tenant.contact'
+    _description = 'Tenant Contact'
+
+    name = fields.Char(required=True)
+    phone_number = fields.Char()
+    email = fields.Char()
+    tenant_id = fields.Many2one('leo.tenant', required=True)
+
+
 class Tenant(models.Model):
     _name = 'leo.tenant'
     _description = 'Tenant Record'
@@ -43,6 +53,7 @@ class Tenant(models.Model):
     business_industry = fields.Char(string="Industry")
     type = fields.Selection([('individual', 'Individual'), ('business', 'Business')], default='individual')
     commercial = fields.Boolean(default=False, related="unit_id.commercial")
+    contact_ids = fields.One2many('leo.tenant.contact', 'tenant_id')
     show_unit = fields.Boolean()
     show_type = fields.Boolean()
     # initial payment period

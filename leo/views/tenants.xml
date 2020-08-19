@@ -86,6 +86,19 @@
                             <field name="position"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Contacts"
+                              attrs="{'invisible': [('type', '=', 'individual')]}">
+                            <field name="contact_ids" widget="one2many_list">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="phone_number"/>
+                                    <field name="email" widget="email"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page autofocus="autofocus" string="Payments"></page>
+                    </notebook>
                 </form>
             </field>
         </record>
