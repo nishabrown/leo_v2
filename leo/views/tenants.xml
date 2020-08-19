@@ -1,5 +1,28 @@
 <odoo>
     <data>
+        <record model="ir.ui.view" id="tenants_search">
+            <field name="name">Tenants search</field>
+            <field name="model">leo.tenant</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                    <field name="building_id"/>
+                    <field name="unit_id"/>
+                    <field name="email"/>
+                    <field name="id_no"/>
+                    <field name="tel"/>
+                    <filter string="Active Tenants"
+                            name="active_tenants"
+                            domain="[('terminated_on', '=', None)]"/>
+                     <filter string="Archived Tenants"
+                            name="archived_tenants"
+                            domain="[('terminated_on', '!=', None)]"/>
+                </search>
+            </field>
+        </record>
+
         <record model="ir.ui.view" id="tenants_list">
             <field name="name">tenants list</field>
             <field name="model">leo.tenant</field>
@@ -107,6 +130,7 @@
             <field name="name">Tenants</field>
             <field name="res_model">leo.tenant</field>
             <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active_tenants': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add tenants here
                 </p>

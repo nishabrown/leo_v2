@@ -5,3 +5,4 @@ from . import unit_type
 from . import building
 from . import unit
 from . import tenant
+from . import payment
