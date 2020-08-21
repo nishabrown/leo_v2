@@ -1,6 +1,9 @@
+import uuid
 from datetime import datetime
 
 from odoo import models, fields, api
+
+import calendar
 
 MONTHS = [('1', 'January'), ('2', 'February'), ('3', 'March'), ('4', 'April'), ('5', 'May'), ('6', 'June'),
           ('7', 'July'),
@@ -46,9 +49,9 @@ class Tenant(models.Model):
     request_to_terminate = fields.Datetime(string="Request to Terminate")
     paid_deposit = fields.Float(digits=(10, 2))
     total_payable_deposit = fields.Float(digits=(10, 2))
-    joined_on = fields.Date(string="Joined On")
+    joined_on = fields.Date(string="Date Joined", required=True)
     total_fine_balance = fields.Float(digits=(10, 2))
-    rent_balance = fields.Float(digits=(10, 2))
+    rent_amount = fields.Float(digits=(10, 2))
     pin_number = fields.Char(string="Pin Number")
     business_industry = fields.Char(string="Industry")
     type = fields.Selection([('individual', 'Individual'), ('business', 'Business')], default='individual')
@@ -65,6 +68,8 @@ class Tenant(models.Model):
 
     to_year = fields.Char(string='Year', default=str(datetime.now().year))
 
+    payment_ids = fields.One2many('leo.payment', 'tenant_id')
+
     @api.onchange('building_id')
     def _onchange_building_id(self):
         if self.building_id:
@@ -75,3 +80,33 @@ class Tenant(models.Model):
     def _onchange_unit_id(self):
         if self.unit_id:
             self.show_type = True
+
+    @api.model
+    def create(self, vals_list):
+        tenant = super(Tenant, self).create(vals_list)
+        joined_on = datetime.strptime(vals_list.get('joined_on'), "%Y-%m-%d")
+        month = joined_on.month
+        year = joined_on.year
+        time = "{} {}".format(calendar.month_name[month], year)
+        self.env['leo.payment'].create([{
+            'name': uuid.uuid4().hex[:10].upper(),
+            'amount': vals_list.get('rent_amount', 0),
+            'month': str(month),
+            'month_name': calendar.month_name[month],
+            'year': str(year),
+            'date_of_payment': vals_list.get('joined_on'),
+            'type': 'rent',
+            'tenant_id': tenant.id,
+            'time': time
+        }, {
+            'name': uuid.uuid4().hex[:10].upper(),
+            'amount': vals_list.get('paid_deposit', 0),
+            'month': str(month),
+            'month_name': calendar.month_name[month],
+            'year': str(year),
+            'date_of_payment': vals_list.get('joined_on'),
+            'type': 'deposit',
+            'tenant_id': tenant.id,
+            'time': time
+        }])
+        return tenant;

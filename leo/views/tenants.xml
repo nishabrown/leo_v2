@@ -16,7 +16,7 @@
                     <filter string="Active Tenants"
                             name="active_tenants"
                             domain="[('terminated_on', '=', None)]"/>
-                     <filter string="Archived Tenants"
+                    <filter string="Archived Tenants"
                             name="archived_tenants"
                             domain="[('terminated_on', '!=', None)]"/>
                 </search>
@@ -34,7 +34,7 @@
                     <field name="commercial"/>
                     <field name="building_id"/>
                     <field name="unit_id"/>
-                    <field name="rent_balance"/>
+                    <field name="rent_amount"/>
                     <field name="joined_on"/>
                     <field name="terminated_on"/>
                 </tree>
@@ -65,7 +65,7 @@
                             <field name="paid_deposit"/>
                         </group>
                         <group>
-                            <field name="rent_balance"/>
+                            <field name="rent_amount"/>
                         </group>
                     </group>
                     <group string="Period" attrs="{'invisible': [('type', '=', 'individual')]}">
@@ -120,7 +120,21 @@
                                 </tree>
                             </field>
                         </page>
-                        <page autofocus="autofocus" string="Payments"></page>
+                        <page autofocus="autofocus" string="Payments" class="oe_read_only">
+                            <field name="payment_ids" widget="one2many_list" class="oe_read_only">
+                                <tree no_open="false">
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="balance_after_payments"/>
+                                    <field name="time"/>
+                                    <field name="period"/>
+                                    <field name="type"/>
+                                    <field name="date_of_payment"/>
+                                    <field name="create_uid"/>
+                                    <field name="create_date"/>
+                                </tree>
+                            </field>
+                        </page>
                     </notebook>
                 </form>
             </field>
@@ -142,7 +156,7 @@
         <menuitem name="Tenants"
                   id="main_tenants_menu"
                   sequence="1"
-                  web_icon="leo,static/description/users.png"
+                  web_icon="leo,static/description/tenants.png"
                   action="tenants_list_action"
                   groups="leo_manager"/>
     </data>

@@ -1,4 +1,7 @@
-from odoo import models, fields
+import uuid
+import calendar
+
+from odoo import models, fields, api
 from .tenant import MONTHS
 
 TYPES = [
@@ -12,9 +15,10 @@ TYPES = [
 class Payment(models.Model):
     _name = 'leo.payment'
     _description = 'tenant payment record'
+    _order = "create_date desc"
 
-    name = fields.Float(string='Amount', digits=(10, 2), required=True)
-    number = fields.Char()
+    name = fields.Char(required=True, string="Number")
+    amount = fields.Float(string='Amount', digits=(10, 2), required=True)
     month = fields.Selection(selection=MONTHS)
     month_name = fields.Char()
     year = fields.Char()
@@ -32,3 +36,23 @@ class Payment(models.Model):
 
     tenant_id = fields.Many2one('leo.tenant', required=True)
     commercial = fields.Boolean(default=False, related="tenant_id.commercial")
+
+    time = fields.Char(string="Month", help="This is month name + year")
+    period = fields.Char(string="Period")
+
+    @api.model
+    def create(self, vals_list):
+        vals_list['name'] = uuid.uuid4().hex[:10].upper()
+        month_name = calendar.month_name[int(vals_list.get('month'))]
+        vals_list['month_name'] = month_name
+        vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
+        payment = super(Payment, self).create(vals_list)
+        return payment
+
+    def write(self, vals):
+        if vals.get('month') or vals.get('year'):
+            month_name = calendar.month_name[int(vals.get('month', self.month))]
+            vals['month_name'] = month_name
+            vals['time'] = "{} {}".format(month_name, vals.get('year', self.year))
+        write_result = super(Payment, self).write(vals)
+        return write_result

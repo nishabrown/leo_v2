@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="payments_search">
+            <field name="name">Payments search</field>
+            <field name="model">leo.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                    <field name="tenant_id"/>
+                    <field name="month_name"/>
+                    <field name="year"/>
+                    <field name="type"/>
+                    <filter string="Rental Payments"
+                            name="rent_payments"
+                            domain="[('type', '=', 'rent')]"/>
+                    <filter string="Deposit Payments"
+                            name="deposit_payments"
+                            domain="[('type', '=', 'deposit')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="payments_list">
+            <field name="name">payments list</field>
+            <field name="model">leo.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Payments">
+                    <field name="name"/>
+                    <field name="tenant_id"/>
+                    <field name="amount"/>
+                    <field name="balance_after_payments"/>
+                    <field name="time"/>
+                    <field name="period"/>
+                    <field name="type"/>
+                    <field name="date_of_payment"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="payments_form">
+            <field name="name">payments form</field>
+            <field name="model">leo.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Payment form">
+                    <group>
+                        <group>
+                            <field name="tenant_id"/>
+                            <field name="amount"/>
+                            <field name="month" widget="selection"/>
+                            <field name="date_of_payment"/>
+                            <field name="commercial" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="type"/>
+                            <field name="balance_after_payments"/>
+                            <field name="year"/>
+                            <field name="create_uid" class="oe_read_only"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="payments_list_action">
+            <field name="name">Payments</field>
+            <field name="res_model">leo.payment</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add payments here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Payments"
+                  id="main_payments_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/users.png"
+                  action="payments_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>
