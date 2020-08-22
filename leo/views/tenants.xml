@@ -34,7 +34,7 @@
                     <field name="commercial"/>
                     <field name="building_id"/>
                     <field name="unit_id"/>
-                    <field name="rent_amount"/>
+                    <field name="rent_balance"/>
                     <field name="joined_on"/>
                     <field name="terminated_on"/>
                 </tree>

@@ -53,6 +53,7 @@ class Tenant(models.Model):
     joined_on = fields.Date(string="Date Joined", required=True)
     total_fine_balance = fields.Float(digits=(10, 2))
     rent_amount = fields.Float(digits=(10, 2))
+    rent_balance = fields.Float(digits=(10, 2), default=0, string='Rent Due')
     pin_number = fields.Char(string="Pin Number")
     business_industry = fields.Char(string="Industry")
     type = fields.Selection([('individual', 'Individual'), ('business', 'Business')], default='individual')

@@ -6,3 +6,4 @@ from . import building
 from . import unit
 from . import tenant
 from . import payment
+from . import tenant_monthly_rent

@@ -7,3 +7,4 @@ access_units,leo.units,model_leo_unit,leo_manager,1,1,1,1
 access_tenants,leo.tenants,model_leo_tenant,leo_manager,1,1,1,1
 access_tenants_contacts,leo.tenants.contacts,model_leo_tenant_contact,leo_manager,1,1,1,1
 access_payments,leo.payments,model_leo_payment,leo_manager,1,1,1,1
+access_tenant_monthly_rent,leo.monthly.rent,model_leo_tenant_monthly_rent,leo_manager,1,1,1,1

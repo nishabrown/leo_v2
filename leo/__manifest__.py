@@ -25,6 +25,8 @@
         'wizards/create_payment.xml',
 
         'data/amenities.xml',
+        'data/actions.xml',
+
         'views/views.xml',
         'views/templates.xml',
         'views/amenities.xml',
