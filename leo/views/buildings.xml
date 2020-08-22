@@ -59,58 +59,60 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Building form">
-                    <group string="Basic Details">
-                        <group>
-                            <field name="name"/>
-                            <field name="location"/>
-                        </group>
-                        <group>
-                            <field name="plot_number"/>
-                        </group>
-                    </group>
-                    <group string="Contacts Details">
-                        <group>
-                            <field name="landlord_name"/>
-                            <field name="caretaker_name"/>
-                            <field name="guard_name"/>
-                        </group>
-                        <group>
-                            <field name="landlord_mobile"/>
-                            <field name="caretaker_mobile"/>
-                            <field name="guard_mobile"/>
-                        </group>
-                    </group>
-                    <group string="Rental Details">
-                        <group>
-                            <field name="rent_due_date"/>
-                            <field name="water_deposit"/>
-                        </group>
-                        <group>
-                            <field name="penalty"/>
-                            <field name="notice_period_in_weeks"/>
-                        </group>
-                    </group>
-                    <group string="Bank Details">
-                        <group>
-                            <field name="account_name"/>
-                            <field name="bank"/>
-                        </group>
-                        <group>
-                            <field name="account_number"/>
-                            <field name="bank_branch"/>
-                        </group>
-                    </group>
-                    <notebook>
-                        <page string="Commissions">
-                            <field name="building_commission_ids" widget="one2many_list"
-                                   options="{'create_text': 'Add Commission'}">
-                                <tree editable="bottom">
-                                <field name="unit_type_id"/>
+                    <sheet>
+                        <group string="Basic Details">
+                            <group>
                                 <field name="name"/>
-                            </tree>
-                            </field>
-                        </page>
-                    </notebook>
+                                <field name="location"/>
+                            </group>
+                            <group>
+                                <field name="plot_number"/>
+                            </group>
+                        </group>
+                        <group string="Contacts Details">
+                            <group>
+                                <field name="landlord_name"/>
+                                <field name="caretaker_name"/>
+                                <field name="guard_name"/>
+                            </group>
+                            <group>
+                                <field name="landlord_mobile"/>
+                                <field name="caretaker_mobile"/>
+                                <field name="guard_mobile"/>
+                            </group>
+                        </group>
+                        <group string="Rental Details">
+                            <group>
+                                <field name="rent_due_date"/>
+                                <field name="water_deposit"/>
+                            </group>
+                            <group>
+                                <field name="penalty"/>
+                                <field name="notice_period_in_weeks"/>
+                            </group>
+                        </group>
+                        <group string="Bank Details">
+                            <group>
+                                <field name="account_name"/>
+                                <field name="bank"/>
+                            </group>
+                            <group>
+                                <field name="account_number"/>
+                                <field name="bank_branch"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Commissions">
+                                <field name="building_commission_ids" widget="one2many_list"
+                                       options="{'create_text': 'Add Commission'}">
+                                    <tree editable="bottom">
+                                        <field name="unit_type_id"/>
+                                        <field name="name"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
                 </form>
             </field>
         </record>

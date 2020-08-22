@@ -48,94 +48,97 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Tenants form">
-                    <field name="show_unit" invisible="1"/>
-                    <field name="show_type" invisible="1"/>
-                    <group string="Rental Details">
-                        <group>
-                            <field name="building_id"/>
-                            <field name="joined_on"/>
+                    <header>
+                        <button name="%(leo.create_payment_form_view_action)d"
+                                class="oe_highlight" string="Add Payment"
+                                context="{'default_tenant_id': id}"
+                                type="action"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="open_tenant_payments" type="object" class="oe_stat_button" icon="fa-money">
+                                <field name="payments_count" string="Payments" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <field name="show_unit" invisible="1"/>
+                        <field name="show_type" invisible="1"/>
+                        <group string="Rental Details">
+                            <group>
+                                <field name="building_id"/>
+                                <field name="joined_on"/>
+                            </group>
+                            <group>
+                                <field name="unit_id" attrs="{'invisible': [('show_unit', '=', False)]}"/>
+                                <field name="type" widget="radio" attrs="{'invisible': [('show_type', '=', False)]}"/>
+                            </group>
                         </group>
                         <group>
-                            <field name="unit_id" attrs="{'invisible': [('show_unit', '=', False)]}"/>
-                            <field name="type" widget="radio" attrs="{'invisible': [('show_type', '=', False)]}"/>
+                            <group>
+                                <field name="paid_deposit"/>
+                            </group>
+                            <group>
+                                <field name="rent_amount"/>
+                            </group>
                         </group>
-                    </group>
-                    <group>
-                        <group>
-                            <field name="paid_deposit"/>
+                        <group string="Period" attrs="{'invisible': [('type', '=', 'individual')]}">
+                            <group string="From">
+                                <field name="from_month"/>
+                                <field name="from_year"/>
+                            </group>
+                            <group string="To">
+                                <field name="to_month"/>
+                                <field name="to_year"/>
+                            </group>
                         </group>
-                        <group>
-                            <field name="rent_amount"/>
+                        <group string="Basic Details">
+                            <group>
+                                <field name="name"/>
+                                <field name="marital_status" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                                <field name="Physical_address" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                            </group>
+                            <group>
+                                <field name="id_no" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                                <field name="pin_number" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                                <field name="no_of_children" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                            </group>
                         </group>
-                    </group>
-                    <group string="Period" attrs="{'invisible': [('type', '=', 'individual')]}">
-                        <group string="From">
-                            <field name="from_month"/>
-                            <field name="from_year"/>
+                        <group string="Contact Details" attrs="{'invisible': [('type', '=', 'business')]}">
+                            <group>
+                                <field name="email"/>
+                                <field name="Physical_address"/>
+                            </group>
+                            <group>
+                                <field name="tel"/>
+                                <field name="nationality"/>
+                            </group>
                         </group>
-                        <group string="To">
-                            <field name="to_month"/>
-                            <field name="to_year"/>
+                        <group string="Work Details">
+                            <group>
+                                <field name="place_of_work" attrs="{'invisible': [('type', '=', 'business')]}"/>
+                                <field name="business_industry" attrs="{'invisible': [('type', '=', 'individual')]}"/>
+                            </group>
+                            <group attrs="{'invisible': [('type', '=', 'business')]}">
+                                <field name="position"/>
+                            </group>
                         </group>
-                    </group>
-                    <group string="Basic Details">
-                        <group>
-                            <field name="name"/>
-                            <field name="marital_status" attrs="{'invisible': [('type', '=', 'business')]}"/>
-                            <field name="Physical_address" attrs="{'invisible': [('type', '=', 'individual')]}"/>
-                        </group>
-                        <group>
-                            <field name="id_no" attrs="{'invisible': [('type', '=', 'business')]}"/>
-                            <field name="pin_number" attrs="{'invisible': [('type', '=', 'individual')]}"/>
-                            <field name="no_of_children" attrs="{'invisible': [('type', '=', 'business')]}"/>
-                        </group>
-                    </group>
-                    <group string="Contact Details" attrs="{'invisible': [('type', '=', 'business')]}">
-                        <group>
-                            <field name="email"/>
-                            <field name="Physical_address"/>
-                        </group>
-                        <group>
-                            <field name="tel"/>
-                            <field name="nationality"/>
-                        </group>
-                    </group>
-                    <group string="Work Details">
-                        <group>
-                            <field name="place_of_work" attrs="{'invisible': [('type', '=', 'business')]}"/>
-                            <field name="business_industry" attrs="{'invisible': [('type', '=', 'individual')]}"/>
-                        </group>
-                        <group attrs="{'invisible': [('type', '=', 'business')]}">
-                            <field name="position"/>
-                        </group>
-                    </group>
-                    <notebook>
-                        <page string="Contacts"
-                              attrs="{'invisible': [('type', '=', 'individual')]}">
-                            <field name="contact_ids" widget="one2many_list">
-                                <tree editable="bottom">
-                                    <field name="name"/>
-                                    <field name="phone_number"/>
-                                    <field name="email" widget="email"/>
-                                </tree>
-                            </field>
-                        </page>
-                        <page autofocus="autofocus" string="Payments" class="oe_read_only">
-                            <field name="payment_ids" widget="one2many_list" class="oe_read_only">
-                                <tree no_open="false">
-                                    <field name="name"/>
-                                    <field name="amount"/>
-                                    <field name="balance_after_payments"/>
-                                    <field name="time"/>
-                                    <field name="period"/>
-                                    <field name="type"/>
-                                    <field name="date_of_payment"/>
-                                    <field name="create_uid"/>
-                                    <field name="create_date"/>
-                                </tree>
-                            </field>
-                        </page>
-                    </notebook>
+                        <notebook>
+                            <page string="Contacts"
+                                  attrs="{'invisible': [('type', '=', 'individual')]}">
+                                <field name="contact_ids" widget="one2many_list">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create
+                                                    string="add contact"
+                                            />
+                                        </control>
+                                        <field name="name"/>
+                                        <field name="phone_number"/>
+                                        <field name="email" widget="email"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
                 </form>
             </field>
         </record>

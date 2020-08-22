@@ -21,6 +21,9 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+
+        'wizards/create_payment.xml',
+
         'data/amenities.xml',
         'views/views.xml',
         'views/templates.xml',

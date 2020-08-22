@@ -10,19 +10,19 @@
                     <field name="name"/>
                     <field name="unit_type_id"/>
                     <field name="building_id"/>
-                     <filter string="Commercial Units"
+                    <filter string="Commercial Units"
                             name="commercial_unit"
                             domain="[('commercial', '=', True)]"
                             help="Commercial Units"/>
-                     <filter string="Non-Commercial Units"
+                    <filter string="Non-Commercial Units"
                             name="commercial_unit"
                             domain="[('commercial', '=', False)]"
                             help="Non Commercial Units"/>
-                     <filter string="Available Units"
+                    <filter string="Available Units"
                             name="active_units"
                             domain="[('active_tenant_id', '=', None)]"
                             help="Available Units"/>
-                     <filter string="Occupied Units"
+                    <filter string="Occupied Units"
                             name="occupied"
                             domain="[('active_tenant_id', '!=', None)]"
                             help="Occupied Units"/>
@@ -57,21 +57,23 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Unit form">
-                    <group>
+                    <sheet>
                         <group>
-                            <field name="building_id"/>
-                            <field name="name"/>
-                            <field name="rent_per_month"/>
-                            <field name="number_of_bedrooms"/>
-                            <field name="commercial"/>
+                            <group>
+                                <field name="building_id"/>
+                                <field name="name"/>
+                                <field name="rent_per_month"/>
+                                <field name="number_of_bedrooms"/>
+                                <field name="commercial"/>
+                            </group>
+                            <group>
+                                <field name="unit_type_id"/>
+                                <field name="space_in_metre_squared"/>
+                                <field name="initial_deposit"/>
+                                <field name="number_of_bathrooms"/>
+                            </group>
                         </group>
-                        <group>
-                            <field name="unit_type_id"/>
-                            <field name="space_in_metre_squared"/>
-                            <field name="initial_deposit"/>
-                            <field name="number_of_bathrooms"/>
-                        </group>
-                    </group>
+                    </sheet>
                 </form>
             </field>
         </record>

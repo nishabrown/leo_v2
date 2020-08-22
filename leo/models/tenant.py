@@ -23,6 +23,7 @@ class Contact(models.Model):
 class Tenant(models.Model):
     _name = 'leo.tenant'
     _description = 'Tenant Record'
+    _order = "joined_on desc"
 
     name = fields.Char(required=True)
     id_no = fields.Char()
@@ -68,7 +69,21 @@ class Tenant(models.Model):
 
     to_year = fields.Char(string='Year', default=str(datetime.now().year))
 
-    payment_ids = fields.One2many('leo.payment', 'tenant_id')
+    payments_count = fields.Integer(compute='_get_payment_count')
+
+    def _get_payment_count(self):
+        count = self.env['leo.payment'].search_count([('tenant_id', '=', self.id)])
+        self.payments_count = count
+
+    def open_tenant_payments(self):
+        return {
+            'name': "payments",
+            'view_mode': 'tree,form',
+            'res_model': 'leo.payment',
+            'view_id': False,
+            'type': 'ir.actions.act_window',
+            'domain': [('tenant_id', '=', self.id)],
+        }
 
     @api.onchange('building_id')
     def _onchange_building_id(self):
@@ -109,4 +124,4 @@ class Tenant(models.Model):
             'tenant_id': tenant.id,
             'time': time
         }])
-        return tenant;
+        return tenant

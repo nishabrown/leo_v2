@@ -13,7 +13,7 @@
                             name="commercial_unit"
                             domain="[('commercial_unit', '=', True)]"
                             help="Commercial Units"/>
-                     <filter string="Non-Commercial Units"
+                    <filter string="Non-Commercial Units"
                             name="commercial_unit"
                             domain="[('commercial_unit', '=', False)]"
                             help="Non Commercial Units"/>
@@ -42,22 +42,24 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Idea form">
-                    <group>
+                    <sheet>
                         <group>
-                            <field name="name"/>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="commercial_unit"/>
+                            </group>
                         </group>
                         <group>
-                            <field name="commercial_unit"/>
+                            <group>
+                                <field name="rent_per_month"/>
+                            </group>
+                            <group>
+                                <field name="initial_deposit"/>
+                            </group>
                         </group>
-                    </group>
-                    <group>
-                        <group>
-                            <field name="rent_per_month"/>
-                        </group>
-                        <group>
-                            <field name="initial_deposit"/>
-                        </group>
-                    </group>
+                    </sheet>
                 </form>
             </field>
         </record>
