@@ -9,3 +9,5 @@ access_tenants_contacts,leo.tenants.contacts,model_leo_tenant_contact,leo_manage
 access_payments,leo.payments,model_leo_payment,leo_manager,1,1,1,1
 access_tenant_monthly_rent,leo.monthly.rent,model_leo_tenant_monthly_rent,leo_manager,1,1,1,1
 access_building_income_payment,leo.building.income.payment,model_leo_building_income_payment,leo_manager,1,1,1,1
+access_unit_occupation,leo.unit.occupation,model_leo_unit_occupation,leo_manager,1,1,1,1
+access_tenant_next_of_kin,leo.tenant.next_of_kin,model_leo_tenant_next_of_kin,leo_manager,1,1,1,1

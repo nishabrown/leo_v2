@@ -8,3 +8,5 @@ from . import tenant
 from . import payment
 from . import tenant_monthly_rent
 from . import building_income_payment
+from . import unit_occupation
+from . import tenant_next_of_kin

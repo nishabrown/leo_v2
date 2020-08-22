@@ -60,6 +60,7 @@ class Tenant(models.Model):
     type = fields.Selection([('individual', 'Individual'), ('business', 'Business')], default='individual')
     commercial = fields.Boolean(default=False, related="unit_id.commercial")
     contact_ids = fields.One2many('leo.tenant.contact', 'tenant_id')
+    next_of_kin_ids = fields.One2many('leo.tenant.next_of_kin', 'tenant_id')
     show_unit = fields.Boolean()
     show_type = fields.Boolean()
     # initial payment period
