@@ -16,7 +16,6 @@ class TenantMonthlyRent(models.Model):
     def calculate_monthly_rent(self):
         tenants = self.env['leo.tenant'].search([('terminated_on', '=', None)])
         for tenant in tenants:
-            print(tenant.name)
             month = datetime.today().month
             year = datetime.today().year
             amount = tenant.unit_id.rent_per_month

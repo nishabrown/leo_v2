@@ -12,7 +12,8 @@ class BuildingCommission(models.Model):
 
 class Building(models.Model):
     _name = "leo.building"
-    _description = "Managed buildings"
+    _description = "Buildings"
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc' ]
 
     name = fields.Char(string='Title', required=True)
     plot_number = fields.Char(string='Plot Number')

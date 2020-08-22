@@ -3,7 +3,8 @@ from odoo import models, fields, api
 
 class Unit(models.Model):
     _name = "leo.unit"
-    _description = "Building Units"
+    _description = "Units"
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     name = fields.Char(string='Title', required=True)
     number_of_bedrooms = fields.Char(string='Number of Bedrooms')

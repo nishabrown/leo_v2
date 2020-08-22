@@ -5,7 +5,7 @@
 from dateutil import tz
 import datetime
 
-from odoo import fields, models, _
+from odoo import fields, models, _, api
 from odoo.exceptions import UserError
 from odoo.tools.safe_eval import safe_eval
 
@@ -28,6 +28,7 @@ class AuditLog(models.Model):
     data = fields.Text('Data', readonly=True)
     data_html = fields.Html(
         'HTML Data', readonly=True, compute='_render_html')
+    model_name = fields.Char(related='model_id.name', store=True, readonly=True)
 
     def _get_name(self):
         for rec in self:
@@ -59,14 +60,14 @@ class AuditLog(models.Model):
             return dict(selection).get(value, value)
         if field.type == 'many2one' and value:
             return self.env[field.comodel_name].browse(value). \
-                exists().display_name or value
+                       exists().display_name or value
         if field.type == 'reference' and value:
             res_model, res_id = value.split(',')
             return self.env[res_model].browse(int(res_id)).exists(). \
-                display_name or value
+                       display_name or value
         if field.type in ('one2many', 'many2many') and value:
             return ', '.join([self.env[field.comodel_name].browse(rec_id).
-                              exists().display_name or str(rec_id)
+                             exists().display_name or str(rec_id)
                               for rec_id in value])
         if field.type == 'binary' and value:
             return '&lt;binary data&gt;'

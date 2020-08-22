@@ -14,8 +14,9 @@ TYPES = [
 
 class Payment(models.Model):
     _name = 'leo.payment'
-    _description = 'tenant payment record'
+    _description = 'payments'
     _order = "create_date desc"
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     name = fields.Char(required=True, string="Number")
     amount = fields.Float(string='Amount', digits=(10, 2), required=True)

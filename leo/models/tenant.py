@@ -22,8 +22,9 @@ class Contact(models.Model):
 
 class Tenant(models.Model):
     _name = 'leo.tenant'
-    _description = 'Tenant Record'
+    _description = 'Tenants'
     _order = "joined_on desc"
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     name = fields.Char(required=True)
     id_no = fields.Char()

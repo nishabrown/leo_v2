@@ -8,12 +8,13 @@
             <field name="type">form</field>
             <field name="arch" type="xml">
                 <form string="Audit Log" create="false" edit="false">
-                	<sheet>
+                    <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="display_history_revision" type="object" class="oe_stat_button" icon="fa-history">
-								<div class="o_form_field o_stat_info">
-									<span class="o_stat_text">History<br/>revision</span>
-								</div>
+                            <button name="display_history_revision" type="object" class="oe_stat_button"
+                                    icon="fa-history">
+                                <div class="o_form_field o_stat_info">
+                                    <span class="o_stat_text">History<br/>revision</span>
+                                </div>
                             </button>
                         </div>
                         <div class="oe_title" colspan="4">
@@ -21,20 +22,20 @@
                                 <field name="name"/>
                             </h1>
                             <div groups="base.group_no_one">
-                                <field name="model_id" class="oe_inline"/>,<field name="res_id"/>
+                                <field name="model_name"/>
                             </div>
-    		                <group>
+                            <group>
                                 <field name="create_date"/>
                                 <field name="user_id"/>
                                 <field name="method" groups="base.group_no_one"/>
-    		                </group>
+                            </group>
                         </div>
                         <notebook>
                             <page string="Changes">
                                 <field name="data_html" colspan="4" nolabel="1"/>
                             </page>
                         </notebook>
-	                </sheet>
+                    </sheet>
                 </form>
             </field>
         </record>
@@ -52,12 +53,12 @@
                     <field name="method" groups="base.group_no_one"/>
                     <field name="user_id"/>
                     <button name="display_history_revision" type="object" string="Display history revision"
-                      icon="fa-history"/>
+                            icon="fa-history"/>
                 </tree>
             </field>
         </record>
 
-       <record id="view_audit_log_search" model="ir.ui.view">
+        <record id="view_audit_log_search" model="ir.ui.view">
             <field name="name">audit.log.search</field>
             <field name="model">audit.log</field>
             <field name="type">search</field>
@@ -69,12 +70,12 @@
                     <field name="name"/>
                     <field name="model_id"/>
                     <field name="user_id"/>
-	                <newline/>
-    	            <group expand="0" string="Group By...">
-                    	<filter name="group_by_user_id" string="User" context="{'group_by':'user_id'}"/>
-                    	<filter name="group_by_model_id" string="Model" context="{'group_by':'model_id'}"/>
-						<filter name="group_by_create_date" string="Date" context="{'group_by':'create_date'}"/>
-                	</group>
+                    <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter name="group_by_user_id" string="User" context="{'group_by':'user_id'}"/>
+                        <filter name="group_by_model_id" string="Model" context="{'group_by':'model_id'}"/>
+                        <filter name="group_by_create_date" string="Date" context="{'group_by':'create_date'}"/>
+                    </group>
                 </search>
             </field>
         </record>

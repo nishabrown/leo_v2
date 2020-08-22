@@ -6,14 +6,17 @@
  * Copyright 2019 Alexandre Díaz <alexandre.diaz@tecnativa.com>
  * License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). */
 
-odoo.define("web_tree_many2one_clickable.many2one_clickable", function(require) {
+odoo.define("web_tree_many2one_clickable.many2one_clickable", function (require) {
     "use strict";
 
     var ListRenderer = require("web.ListRenderer");
     var ListFieldMany2One = require("web.relational_fields").ListFieldMany2One;
 
     ListRenderer.include({
-        _renderBodyCell: function(record, node, colIndex, options) {
+        _renderBodyCell: function (record, node, colIndex, options) {
+            if (record.model === 'audit.log') {
+                return this._super(record, node, colIndex, options);
+            }
             if (
                 !node.attrs.widget &&
                 node.attrs.name &&
@@ -29,10 +32,12 @@ odoo.define("web_tree_many2one_clickable.many2one_clickable", function(require) 
     });
 
     ListFieldMany2One.include({
-        _renderReadonly: function() {
+        _renderReadonly: function () {
             this._super.apply(this, arguments);
             var self = this;
-
+            if (this.model === 'audit.log') {
+                return false;
+            }
             if (!this.noOpen && this.value) {
                 // Replace '<a>' element
                 this.$el.removeClass("o_form_uri");
@@ -48,7 +53,7 @@ odoo.define("web_tree_many2one_clickable.many2one_clickable", function(require) 
                     class:
                         "o_form_uri btn btn-sm btn-secondary" +
                         " fa fa-angle-double-right",
-                }).on("click", function(ev) {
+                }).on("click", function (ev) {
                     ev.preventDefault();
                     ev.stopPropagation();
 
