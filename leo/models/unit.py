@@ -19,6 +19,12 @@ class Unit(models.Model):
     status = fields.Char(compute='_compute_status')
     commercial = fields.Boolean(default=False)
 
+    def name_get(self):
+        res = []
+        for field in self:
+            res.append((field.id, '%s (%s)' % (field.name, field.building_id.name)))
+        return res
+
     @api.depends('active_tenant_id')
     def _compute_status(self):
         for record in self:

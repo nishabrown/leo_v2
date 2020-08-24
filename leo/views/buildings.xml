@@ -124,7 +124,7 @@
         <record model="ir.actions.act_window" id="buildings_list_action">
             <field name="name">Buildings</field>
             <field name="res_model">leo.building</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">tree,form,activity</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add buildings here
                 </p>

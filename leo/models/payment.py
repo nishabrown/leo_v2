@@ -41,6 +41,12 @@ class Payment(models.Model):
     time = fields.Char(string="Month", help="This is month name + year")
     period = fields.Char(string="Period")
 
+    def name_get(self):
+        res = []
+        for field in self:
+            res.append((field.id, 'Receipt No. %s, (%s, %s %s)' % (field.name, field.tenant_id.name, field.month_name, field.year)))
+        return res
+
     @api.model
     def create(self, vals_list):
         vals_list['name'] = uuid.uuid4().hex[:10].upper()

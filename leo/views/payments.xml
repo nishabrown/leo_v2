@@ -18,6 +18,10 @@
                     <filter string="Deposit Payments"
                             name="deposit_payments"
                             domain="[('type', '=', 'deposit')]"/>
+                    <filter string="Tenant" name="tenant_id" domain="[]" context="{'group_by': 'tenant_id'}"/>
+                    <filter string="Month" name="month_name" domain="[]" context="{'group_by': 'month_name'}"/>
+                    <filter string="Year" name="year" domain="[]" context="{'group_by': 'year'}"/>
+                    <filter string="Date Of Payment" name="date_of_payment" domain="[]" context="{'group_by': 'date_of_payment'}"/>
                 </search>
             </field>
         </record>
@@ -78,7 +82,7 @@
         <record model="ir.actions.act_window" id="payments_list_action">
             <field name="name">Payments</field>
             <field name="res_model">leo.payment</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">tree,form,activity</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add payments here
                 </p>
@@ -90,7 +94,7 @@
         <menuitem name="Payments"
                   id="main_payments_menu"
                   sequence="1"
-                  web_icon="leo,static/description/users.png"
+                  web_icon="leo,static/description/payments.png"
                   action="payments_list_action"
                   groups="leo_manager"/>
     </data>

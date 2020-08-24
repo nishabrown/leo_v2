@@ -19,6 +19,7 @@
                     <filter string="Archived Tenants"
                             name="archived_tenants"
                             domain="[('terminated_on', '!=', None)]"/>
+                    <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
                 </search>
             </field>
         </record>
@@ -167,7 +168,7 @@
         <record model="ir.actions.act_window" id="tenants_list_action">
             <field name="name">Tenants</field>
             <field name="res_model">leo.tenant</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">tree,form,activity</field>
             <field name="context">{'search_default_active_tenants': 1}</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add tenants here
