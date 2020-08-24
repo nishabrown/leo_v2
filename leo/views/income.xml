@@ -1,0 +1,100 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="income_search">
+            <field name="name">Income search</field>
+            <field name="model">leo.monthly.income</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="building_id"/>
+                    <field name="month_name"/>
+                    <field name="year"/>
+                    <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
+                    <filter string="Month" name="month_name" domain="[]" context="{'group_by': 'month_name'}"/>
+                    <filter string="Year" name="year" domain="[]" context="{'group_by': 'year'}"/>
+                    <filter string="Date Of Payment" name="date_of_payment" domain="[]"
+                            context="{'group_by': 'date_of_payment'}"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="income_list">
+            <field name="name">income list</field>
+            <field name="model">leo.monthly.income</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Income Payments">
+                    <field name="building_id"/>
+                    <field name="time"/>
+                    <field name="estimated_commission"/>
+                    <field name="actual_commission"/>
+                    <field name="estimated_let_income"/>
+                    <field name="actual_let_income"/>
+                    <field name="estimated_income"/>
+                    <field name="actual_income"/>
+                    <field name="amount_paid"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="income_form">
+            <field name="name">Income form</field>
+            <field name="model">leo.monthly.income</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Payment form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="building_id"/>
+                                <field name="month"/>
+                                <field name="date_of_payment"/>
+                            </group>
+                            <group>
+                                <field name="amount_paid"/>
+                                <field name="year"/>
+                                <field name="create_uid" class="oe_read_only"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="estimated_commission"/>
+                                <field name="estimated_let_income"/>
+                            </group>
+                            <group>
+                                <field name="actual_commission"/>
+                                <field name="actual_let_income"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="income_list_action">
+            <field name="name">Monthly Income</field>
+            <field name="res_model">leo.monthly.income</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add monthly income details here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Income"
+                  id="main_income_menu"
+                  sequence="1"
+                  web_icon="leo,static/description/incomes.png"
+                  action="income_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>
