@@ -52,7 +52,6 @@
                     <header>
                         <button name="%(leo.create_payment_form_view_action)d"
                                 class="oe_highlight" string="Add Payment"
-                                context="{'default_tenant_id': id}"
                                 type="action"/>
                     </header>
                     <sheet>
