@@ -44,7 +44,8 @@ class Payment(models.Model):
     def name_get(self):
         res = []
         for field in self:
-            res.append((field.id, 'Receipt No. %s, (%s, %s %s)' % (field.name, field.tenant_id.name, field.month_name, field.year)))
+            res.append((field.id, 'Receipt No. %s, (%s, %s %s)' % (
+                field.name, field.tenant_id.name, field.month_name, field.year)))
         return res
 
     @api.model
@@ -54,6 +55,8 @@ class Payment(models.Model):
         vals_list['month_name'] = month_name
         vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
         payment = super(Payment, self).create(vals_list)
+        if payment.type == 'rent':
+            payment.tenant_id.rent_balance = payment.tenant_id.rent_balance - payment.amount
         return payment
 
     def write(self, vals):

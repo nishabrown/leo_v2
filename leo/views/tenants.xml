@@ -62,6 +62,7 @@
                         </div>
                         <field name="show_unit" invisible="1"/>
                         <field name="show_type" invisible="1"/>
+                        <field name="create_date" invisible="1"/>
                         <group string="Rental Details">
                             <group>
                                 <field name="building_id"/>
@@ -77,7 +78,8 @@
                                 <field name="total_payable_deposit"/>
                             </group>
                             <group>
-                                <field name="rent_amount"/>
+                                <field name="rent_amount" attrs="{'invisible': [('create_date', '!=', False)]}"/>
+                                <field name="rent_balance" attrs="{'invisible': [('create_date', '=', False)]}"/>
                             </group>
                         </group>
                         <group string="Period" attrs="{'invisible': [('type', '=', 'individual')]}">

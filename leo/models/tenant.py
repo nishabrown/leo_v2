@@ -116,6 +116,7 @@ class Tenant(models.Model):
 
     @api.model
     def create(self, vals_list):
+        vals_list['rent_balance'] = vals_list.get('rent_amount', 0)
         tenant = super(Tenant, self).create(vals_list)
         joined_on = datetime.strptime(vals_list.get('joined_on'), "%Y-%m-%d")
         month = joined_on.month
@@ -133,7 +134,7 @@ class Tenant(models.Model):
             'time': time
         }, {
             'name': uuid.uuid4().hex[:10].upper(),
-            'amount': vals_list.get('paid_deposit', 0),
+            'amount': vals_list.get('total_payable_deposit', 0),
             'month': str(month),
             'month_name': calendar.month_name[month],
             'year': str(year),
