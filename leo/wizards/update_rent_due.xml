@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="create_payment_form_view" model="ir.ui.view">
+        <field name="name">leo.rent.due.form</field>
+        <field name="model">leo.rent.due.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update Rent Due">
+                <group>
+                    <group>
+                        <field name="rent_due"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="update_rent_due" string="Save" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="update_rent_due_form_action"
+                name="Update Rent Due"
+                binding_model="leo.tenant"
+                res_model="leo.rent.due.wizard"
+                view_mode="form"
+                target="new"/>
+</odoo>

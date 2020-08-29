@@ -24,6 +24,7 @@
         'security/ir.model.access.csv',
 
         'wizards/create_payment.xml',
+        'wizards/update_rent_due.xml',
 
         'data/amenities.xml',
         'data/actions.xml',

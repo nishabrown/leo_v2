@@ -53,6 +53,12 @@
                         <button name="%(leo.create_payment_form_view_action)d"
                                 class="oe_highlight" string="Add Payment"
                                 type="action"/>
+                        <button name="%(leo.update_rent_due_form_action)d"
+                                string="Update Rent Due"
+                                type="action"/>
+                        <button name="%(leo.create_payment_form_view_action)d"
+                                class="btn-danger" string="Terminate Tenant"
+                                type="action"/>
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
