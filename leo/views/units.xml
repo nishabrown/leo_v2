@@ -74,9 +74,12 @@
                                 <field name="number_of_bathrooms"/>
                             </group>
                         </group>
-                        <group>
-                            <group class="oe_read_only">
-                                <field name="active_tenant_name" class="oe_read_only"/>
+                        <group  class="oe_read_only">
+                            <group>
+                                <field name="active_tenant_name"/>
+                            </group>
+                            <group>
+                                <field name="status"/>
                             </group>
                         </group>
                     </sheet>

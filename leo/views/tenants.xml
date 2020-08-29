@@ -65,16 +65,16 @@
                         <group string="Rental Details">
                             <group>
                                 <field name="building_id"/>
-                                <field name="joined_on"/>
+                                <field name="joined_on" attrs="{'invisible': [('show_unit', '=', False)]}"/>
                             </group>
                             <group>
                                 <field name="unit_id" attrs="{'invisible': [('show_unit', '=', False)]}"/>
                                 <field name="type" widget="radio" attrs="{'invisible': [('show_type', '=', False)]}"/>
                             </group>
                         </group>
-                        <group>
+                        <group attrs="{'invisible': [('show_unit', '=', False)]}">
                             <group>
-                                <field name="paid_deposit"/>
+                                <field name="total_payable_deposit"/>
                             </group>
                             <group>
                                 <field name="rent_amount"/>

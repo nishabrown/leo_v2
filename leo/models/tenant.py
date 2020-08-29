@@ -49,7 +49,6 @@ class Tenant(models.Model):
     building_id = fields.Many2one('leo.building', string="Building")
     terminated_on = fields.Datetime(string="Terminated On")
     request_to_terminate = fields.Datetime(string="Request to Terminate")
-    paid_deposit = fields.Float(digits=(10, 2))
     total_payable_deposit = fields.Float(digits=(10, 2))
     joined_on = fields.Date(string="Date Joined", required=True)
     total_fine_balance = fields.Float(digits=(10, 2))
@@ -98,6 +97,22 @@ class Tenant(models.Model):
     def _onchange_unit_id(self):
         if self.unit_id:
             self.show_type = True
+
+    @api.onchange('joined_on', 'unit_id')
+    def _onchange_joined_on(self):
+        if self.unit_id and self.building_id and self.joined_on and not self.create_date:
+            day_of_the_month = int(self.joined_on.strftime("%d"))
+            if day_of_the_month > 15:
+                remaining_days = 30 - day_of_the_month
+                rent_payable = (self.unit_id.rent_per_month / 30) * remaining_days
+            else:
+                rent_payable = self.unit_id.rent_per_month
+
+            if self.unit_id.commercial:
+                rent_payable += self.unit_id.rent_per_month * 2
+
+            self.rent_amount = rent_payable
+            self.total_payable_deposit = self.unit_id.initial_deposit
 
     @api.model
     def create(self, vals_list):
