@@ -127,4 +127,13 @@ class Tenant(models.Model):
             'tenant_id': tenant.id,
             'time': time
         }])
+        tenant.unit_id.active_tenant_id = tenant.id
+        tenant.unit_id.active_tenant_name = tenant.name
         return tenant
+
+    def write(self, vals):
+        self.unit_id.active_tenant_id = None
+        self.unit_id.active_tenant_name = None
+        super(Tenant, self).write(vals)
+        self.unit_id.active_tenant_id = self.id
+        self.unit_id.active_tenant_name = self.name

@@ -15,7 +15,7 @@ class Unit(models.Model):
     rent_per_month = fields.Float(string='Rent per Month', required=True, digits=(8, 2))
     initial_deposit = fields.Float(string='Initial Deposit', required=True, digits=(8, 2))
     active_tenant_id = fields.Integer(string='Active Tenant ID')
-    active_tenant_name = fields.Char(string='Active Tenant Name')
+    active_tenant_name = fields.Char(string='Current Tenant')
     status = fields.Char(compute='_compute_status')
     commercial = fields.Boolean(default=False)
 

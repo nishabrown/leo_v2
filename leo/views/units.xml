@@ -74,6 +74,11 @@
                                 <field name="number_of_bathrooms"/>
                             </group>
                         </group>
+                        <group>
+                            <group class="oe_read_only">
+                                <field name="active_tenant_name" class="oe_read_only"/>
+                            </group>
+                        </group>
                     </sheet>
                     <div class="oe_chatter">
                         <field name="activity_ids" widget="mail_activity"/>

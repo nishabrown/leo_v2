@@ -15,7 +15,8 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'board'],
+    'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'board', 'odoo_web_login',
+                'web_tree_many2one_clickable'],
 
     # always loaded
     'data': [
