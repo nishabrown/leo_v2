@@ -35,7 +35,7 @@
                     <field name="commercial"/>
                     <field name="building_id"/>
                     <field name="unit_id"/>
-                    <field name="rent_balance"/>
+                    <field name="rent_balance" sum="Total Rent Balance"/>
                     <field name="joined_on"/>
                     <field name="terminated_on"/>
                 </tree>
@@ -49,15 +49,19 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Tenants form">
+                    <field name="terminated" invisible="1"/>
                     <header>
                         <button name="%(leo.create_payment_form_view_action)d"
                                 class="oe_highlight" string="Add Payment"
+                                attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
                         <button name="%(leo.update_rent_due_form_action)d"
                                 string="Update Rent Due"
+                                attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
                         <button name="%(leo.create_payment_form_view_action)d"
                                 class="btn-danger" string="Terminate Tenant"
+                                attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
                     </header>
                     <sheet>

@@ -73,9 +73,18 @@ class Tenant(models.Model):
 
     payments_count = fields.Integer(compute='_get_payment_count')
 
+    terminated = fields.Boolean(compute='_get_terminated')
+
     def _get_payment_count(self):
         count = self.env['leo.payment'].search_count([('tenant_id', '=', self.id)])
         self.payments_count = count
+
+    def _get_terminated(self):
+        for tenant in self:
+            if tenant.terminated_on:
+                tenant.terminated = True
+            else:
+                tenant.terminated = False
 
     def open_tenant_payments(self):
         return {

@@ -12,7 +12,6 @@ class UpdateRentDue(models.TransientModel):
         tenants = self.env['leo.tenant'].browse(self.env.context.get('active_ids'))
         if tenants:
             for tenant in tenants:
-                print(tenant.rent_balance, 'balance')
                 tenant.rent_balance = self.rent_due
             else:
                 tenant = self.env['leo.tenant'].browse(self.env.context.get('active_id'))

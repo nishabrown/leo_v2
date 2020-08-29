@@ -35,8 +35,8 @@
                 <tree string="Payments">
                     <field name="name"/>
                     <field name="tenant_id"/>
-                    <field name="amount"/>
-                    <field name="balance_after_payments"/>
+                    <field name="amount" sum="Total Rent Payment"/>
+                    <field name="balance_after_payments" sum="Total Payment Balances"/>
                     <field name="time"/>
                     <field name="period"/>
                     <field name="type"/>

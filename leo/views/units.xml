@@ -44,8 +44,8 @@
                     <field name="active_tenant_name"/>
                     <field name="number_of_bedrooms"/>
                     <field name="number_of_bathrooms"/>
-                    <field name="rent_per_month"/>
-                    <field name="initial_deposit"/>
+                    <field name="rent_per_month" sum="Total Rent per Month"/>
+                    <field name="initial_deposit" sum="Total Initial Deposit"/>
                     <field name="commercial"/>
                 </tree>
             </field>
