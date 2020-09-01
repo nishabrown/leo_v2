@@ -16,7 +16,6 @@
 
         <template id="custom_title" name="custom_tile" inherit_id="web.assets_backend">
             <xpath expr="." position="inside">
-                <script type="text/javascript" src="/leo/static/src/js/crash_manager.js"></script>
                 <script type="text/javascript" src="/leo/static/src/js/title.js"></script>
             </xpath>
         </template>

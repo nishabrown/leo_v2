@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="terminate_tenant_view" model="ir.ui.view">
+        <field name="name">leo.terminate.tenant.form</field>
+        <field name="model">leo.terminate.tenant.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Terminate Tenant">
+                <group>
+                    <field name="termination_period" widget="radio"/>
+                </group>
+                <group>
+                    <group>
+                        <td class="o_td_label">
+                            <label for="date" string="Contract Termination On"
+                                   attrs="{'invisible': [('termination_period', '=', 'notice')]}"/>
+                            <label for="date" string="Termination Notice Issued On"
+                                   attrs="{'invisible': [('termination_period', '=', 'immediately')]}"/>
+                        </td>
+                        <td style="width: 100%">
+                            <field name="date" class="oe_inline"/>
+                        </td>
+                    </group>
+                </group>
+                <footer>
+                    <button name="terminate" string="Terminate" type="object" class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="terminate_tenant__action"
+                name="Terminate Tenant"
+                binding_model="leo.tenant"
+                res_model="leo.terminate.tenant.wizard"
+                view_mode="form"
+                target="new"/>
+</odoo>

@@ -1,7 +1,7 @@
 import uuid
 import calendar
 
-from odoo import models, fields, api
+from odoo import models, fields, api, exceptions
 from ..models.tenant import MONTHS
 
 TYPES = [
@@ -33,6 +33,11 @@ class Payment(models.TransientModel):
         tenants = self.env['leo.tenant'].browse(self.env.context.get('active_ids'))
         if tenants:
             for tenant in tenants:
+                if tenant.terminated_on:
+                    self.env.user.notify_danger(
+                        message='Can add payment for because {} has been terminated'.format(tenant.name),
+                        sticky=True)
+                    return False
                 self.env['leo.payment'].create({
                     'amount': self.amount,
                     'month': self.month,
@@ -45,20 +50,5 @@ class Payment(models.TransientModel):
                     'to_month': self.to_month,
                     'to_year': self.to_year,
                     'tenant_id': tenant.id,
-                })
-            else:
-                tenant_id = self.env.context.get('active_id')
-                self.env['leo.payment'].create({
-                    'amount': self.amount,
-                    'month': self.month,
-                    'year': self.year,
-                    'date_of_payment': self.date_of_payment,
-                    'type': self.type,
-                    'balance_after_payments': self.balance_after_payments,
-                    'from_month': self.from_month,
-                    'from_year': self.from_year,
-                    'to_month': self.to_month,
-                    'to_year': self.to_year,
-                    'tenant_id': tenant_id,
                 })
         return True

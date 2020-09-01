@@ -59,7 +59,7 @@
                                 string="Update Rent Due"
                                 attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
-                        <button name="%(leo.create_payment_form_view_action)d"
+                        <button name="%(leo.terminate_tenant__action)d"
                                 class="btn-danger" string="Terminate Tenant"
                                 attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>

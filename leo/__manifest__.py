@@ -16,7 +16,8 @@
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'board', 'odoo_web_login',
-                'web_tree_many2one_clickable'],
+                'web_tree_many2one_clickable', 'web_notify', 'auth_session_timeout',
+                'disable_odoo_online', 'web_pwa_oca'],
 
     # always loaded
     'data': [
@@ -25,6 +26,7 @@
 
         'wizards/create_payment.xml',
         'wizards/update_rent_due.xml',
+        'wizards/terminate_tenant.xml',
 
         'data/amenities.xml',
         'data/actions.xml',
