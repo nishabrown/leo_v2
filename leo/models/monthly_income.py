@@ -44,11 +44,12 @@ class MonthlyIncome(models.Model):
 
     @api.model
     def create(self, vals_list):
-        month_name = calendar.month_name[int(vals_list.get('month'))]
-        vals_list['month_name'] = month_name
-        vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
-        payment = super(MonthlyIncome, self).create(vals_list)
-        return payment
+        if not vals_list.get('migration', False):
+            month_name = calendar.month_name[int(vals_list.get('month'))]
+            vals_list['month_name'] = month_name
+            vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
+            payment = super(MonthlyIncome, self).create(vals_list)
+            return payment
 
     def write(self, vals):
         if vals.get('month') or vals.get('year'):

@@ -60,17 +60,18 @@ class Payment(models.Model):
 
     @api.model
     def create(self, vals_list):
-        vals_list['name'] = uuid.uuid4().hex[:10].upper()
-        month_name = calendar.month_name[int(vals_list.get('month'))]
-        vals_list['month_name'] = month_name
-        vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
-        payment = super(Payment, self).create(vals_list)
-        # Calculate commission
-        commission = self.calculate_commission(payment.tenant_id.id, payment.amount)
-        self.record_monthly_income(payment.tenant_id.building_id.id, payment.year, payment.month, commission)
-        if payment.type == 'rent':
-            payment.tenant_id.rent_balance = payment.tenant_id.rent_balance - payment.amount
-        return payment
+        if not vals_list.get('migration', False):
+            vals_list['name'] = uuid.uuid4().hex[:10].upper()
+            month_name = calendar.month_name[int(vals_list.get('month'))]
+            vals_list['month_name'] = month_name
+            vals_list['time'] = "{} {}".format(month_name, vals_list.get('year'))
+            payment = super(Payment, self).create(vals_list)
+            # Calculate commission
+            commission = self.calculate_commission(payment.tenant_id.id, payment.amount)
+            self.record_monthly_income(payment.tenant_id.building_id.id, payment.year, payment.month, commission)
+            if payment.type == 'rent':
+                payment.tenant_id.rent_balance = payment.tenant_id.rent_balance - payment.amount
+            return payment
 
     def write(self, vals):
         if vals.get('month') or vals.get('year'):
