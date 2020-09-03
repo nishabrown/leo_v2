@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <!-- top level menu: no parent -->
+        <menuitem name="Website"
+                  id="website.menu_website_configuration"
+                  sequence="10"
+                  groups="leo_manager"/>
+        <menuitem name="Website"
+            id="menu_website_configuration"
+            sequence="9"
+            groups="group_discuss_hide"
+            web_icon="website,static/description/icon.png"/>
+    </data>
+</odoo>

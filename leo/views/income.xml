@@ -28,13 +28,13 @@
                 <tree string="Income Payments">
                     <field name="building_id"/>
                     <field name="time"/>
-                    <field name="estimated_commission"/>
-                    <field name="actual_commission"/>
-                    <field name="estimated_let_income"/>
-                    <field name="actual_let_income"/>
-                    <field name="estimated_income"/>
-                    <field name="actual_income"/>
-                    <field name="amount_paid"/>
+                    <field name="estimated_commission"  sum="Estimated Commission"/>
+                    <field name="actual_commission" sum="Actual Commission"/>
+                    <field name="estimated_let_income" sum="Estimated Let Income"/>
+                    <field name="actual_let_income" sum="Actual Let Income"/>
+                    <field name="estimated_income" sum="Estimated Let Income"/>
+                    <field name="actual_income" sum="Actual Income"/>
+                    <field name="amount_paid" sum="Amount Paid"/>
                 </tree>
             </field>
         </record>
@@ -92,7 +92,7 @@
         <!-- top level menu: no parent -->
         <menuitem name="Income"
                   id="main_income_menu"
-                  sequence="1"
+                  sequence="5"
                   web_icon="leo,static/description/incomes.png"
                   action="income_list_action"
                   groups="leo_manager"/>

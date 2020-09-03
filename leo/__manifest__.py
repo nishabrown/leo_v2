@@ -15,9 +15,9 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'board', 'odoo_web_login',
+    'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'odoo-debrand', 'board', 'odoo_web_login',
                 'web_tree_many2one_clickable', 'web_notify', 'auth_session_timeout',
-                'disable_odoo_online', 'web_pwa_oca'],
+                'disable_odoo_online', 'website'],
 
     # always loaded
     'data': [
@@ -39,11 +39,13 @@
         'views/hide_menus.xml',
         'views/unit_types.xml',
         'views/buildings.xml',
+        'views/building_commission.xml',
         'views/logs.xml',
         'views/units.xml',
         'views/tenants.xml',
         'views/payments.xml',
         'views/income.xml',
+        'views/website.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode

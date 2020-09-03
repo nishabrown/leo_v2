@@ -107,7 +107,7 @@
                                        options="{'create_text': 'Add Commission'}">
                                     <tree editable="bottom">
                                         <field name="unit_type_id"/>
-                                        <field name="name"/>
+                                        <field name="amount"/>
                                     </tree>
                                 </field>
                             </page>
@@ -134,9 +134,14 @@
 
         <!-- top level menu: no parent -->
         <menuitem name="Buildings"
+                  sequence="1"
+                  id="main_buildings_parent_menu"
+                  web_icon="leo,static/description/buildings.png"
+                  groups="leo_manager"/>
+        <menuitem name="Buildings"
                   id="main_buildings_menu"
                   sequence="1"
-                  web_icon="leo,static/description/buildings.png"
+                  parent="main_buildings_parent_menu"
                   action="buildings_list_action"
                   groups="leo_manager"/>
     </data>

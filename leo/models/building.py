@@ -3,17 +3,19 @@ from odoo import models, fields
 
 class BuildingCommission(models.Model):
     _name = "leo.building.commission"
-    _description = "Commissions per different unit types in the building"
+    _description = "building commission"
+    _rec_name = 'amount'
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
-    name = fields.Float(string='Commission', digits=(5, 2), required=True)
-    unit_type_id = fields.Many2one('leo.unit.type', string='Unit Type', required=True)
-    building_id = fields.Many2one('leo.building', string='Building', required=True)
+    amount = fields.Float(string='Commission', digits=(5, 2), required=True, track_visibility='always')
+    unit_type_id = fields.Many2one('leo.unit.type', string='Unit Type', required=True, track_visibility='always')
+    building_id = fields.Many2one('leo.building', string='Building', required=True, track_visibility='always')
 
 
 class Building(models.Model):
     _name = "leo.building"
     _description = "Buildings"
-    _inherit = ['mail.activity.mixin', 'mail.thread.cc' ]
+    _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     name = fields.Char(string='Title', required=True)
     plot_number = fields.Char(string='Plot Number')

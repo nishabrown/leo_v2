@@ -13,7 +13,7 @@ class MonthlyIncome(models.Model):
     month = fields.Selection(selection=MONTHS, required=True)
     month_name = fields.Char()
     year = fields.Char(required=True)
-    date_of_payment = fields.Date(required=True)
+    date_of_payment = fields.Date()
     actual_commission = fields.Float(default=0)
     estimated_commission = fields.Float(default=0)
     actual_let_income = fields.Float(default=0)

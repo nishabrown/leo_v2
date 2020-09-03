@@ -12,8 +12,5 @@
         <t t-jquery="a[data-menu='settings']" t-operation='inner'>
             My Profile
         </t>
-        <t t-jquery="a[data-menu='settings']" t-operation="after">
-            <t t-call="web_pwa_oca.systray.install" />
-        </t>
     </t>
 </template>

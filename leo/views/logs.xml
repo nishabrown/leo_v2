@@ -2,7 +2,7 @@
     <data>
         <!-- top level menu: no parent -->
             <menuitem id="main_logs_menu" action="smile_audit.action_audit_log_tree"
-                  name="Logs" sequence="3"
+                  name="Logs" sequence="7"
                   web_icon="leo,static/description/logs.png"
                   groups="leo_manager"
         />

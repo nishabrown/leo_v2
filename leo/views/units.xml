@@ -105,7 +105,7 @@
         <!-- top level menu: no parent -->
         <menuitem name="Units"
                   id="main_units_menu"
-                  sequence="1"
+                  sequence="2"
                   web_icon="leo,static/description/units.png"
                   action="units_list_action"
                   groups="leo_manager"/>

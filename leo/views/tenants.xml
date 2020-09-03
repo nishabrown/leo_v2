@@ -57,6 +57,7 @@
                                 type="action"/>
                         <button name="%(leo.update_rent_due_form_action)d"
                                 string="Update Rent Due"
+                                context="{'default_rent_due': rent_balance}"
                                 attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
                         <button name="%(leo.terminate_tenant__action)d"
@@ -191,7 +192,7 @@
         <!-- top level menu: no parent -->
         <menuitem name="Tenants"
                   id="main_tenants_menu"
-                  sequence="1"
+                  sequence="3"
                   web_icon="leo,static/description/tenants.png"
                   action="tenants_list_action"
                   groups="leo_manager"/>
