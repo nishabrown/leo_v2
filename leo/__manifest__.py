@@ -45,7 +45,8 @@
         'views/tenants.xml',
         'views/payments.xml',
         'views/income.xml',
-        'views/website.xml'
+        'views/website.xml',
+        'views/companies.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
