@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <odoo>
-    <record id="create_payment_form_view" model="ir.ui.view">
+    <record id="update_rent_due_form_view" model="ir.ui.view">
         <field name="name">leo.rent.due.form</field>
         <field name="model">leo.rent.due.wizard</field>
         <field name="arch" type="xml">

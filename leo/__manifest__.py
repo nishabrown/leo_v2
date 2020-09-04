@@ -28,7 +28,6 @@
         'wizards/update_rent_due.xml',
         'wizards/terminate_tenant.xml',
 
-        'data/amenities.xml',
         'data/actions.xml',
 
         'views/views.xml',

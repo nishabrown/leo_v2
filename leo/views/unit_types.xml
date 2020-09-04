@@ -26,7 +26,7 @@
             <field name="priority" eval="1"/>
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
-                <tree string="Amenities">
+                <tree string="Amenities" limit="20">
                     <field name="name"/>
                     <field name="rent_per_month"/>
                     <field name="initial_deposit"/>

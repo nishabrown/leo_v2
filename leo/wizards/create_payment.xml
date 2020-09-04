@@ -25,8 +25,8 @@
         </field>
     </record>
 
-    <act_window id="create_payment_form_view_action"
-                name="Add Payment"
+    <act_window id="create_payment_action"
+                name="Create Payment"
                 binding_model="leo.tenant"
                 res_model="leo.payment.wizard"
                 view_mode="form"

@@ -51,7 +51,7 @@
                 <form string="Tenants form">
                     <field name="terminated" invisible="1"/>
                     <header>
-                        <button name="%(leo.create_payment_form_view_action)d"
+                        <button name="%(leo.create_payment_action)d"
                                 class="oe_highlight" string="Add Payment"
                                 attrs="{'invisible': [('terminated', '=', True)]}"
                                 type="action"/>
