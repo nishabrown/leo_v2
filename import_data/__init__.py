@@ -77,7 +77,7 @@ def import_tenants(data, odoo, building_id):
         unit_name = item['unit']['name']
         unit = odoo.env['leo.unit'].search([('name', '=', unit_name), ('building_id', '=', building_id)])
         print(unit)
-        model.create({
+        tenant_id = model.create({
             'name': item['name'],
             'id_no': item['id_no'],
             'email': item['email'],
@@ -101,6 +101,12 @@ def import_tenants(data, odoo, building_id):
             'show_unit': True,
             'migration': True,
         })
+        if not item['terminated_on']:
+            odoo.env['leo.unit'].write(unit, {
+                'active_tenant_id': tenant_id,
+                'active_tenant_name': item['name']
+            })
+
     print('finished import units')
 
 

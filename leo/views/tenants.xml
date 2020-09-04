@@ -30,7 +30,7 @@
             <field name="priority" eval="1"/>
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
-                <tree string="Tenants">
+                <tree string="Tenants" limit="20">
                     <field name="name"/>
                     <field name="commercial"/>
                     <field name="building_id"/>
