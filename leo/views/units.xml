@@ -24,7 +24,7 @@
                             help="Available Units"/>
                     <filter string="Occupied Units"
                             name="occupied"
-                            domain="[('active_tenant_id', '!=', None)]"
+                            domain="[('active_tenant_id', '!=', None), ('active_tenant_id', '!=', 0)]"
                             help="Occupied Units"/>
                     <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
                 </search>
