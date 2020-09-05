@@ -1,4 +1,4 @@
-from odoo import models, fields
+from odoo import models, fields, api
 
 
 class BuildingCommission(models.Model):
@@ -36,3 +36,23 @@ class Building(models.Model):
     notice_period_in_weeks = fields.Integer(string='Contract Termination Notice In Weeks')
     income_payment_balance = fields.Float(string='Income Payment Balance')
     building_commission_ids = fields.One2many('leo.building.commission', 'building_id', 'Commissions')
+    unit_ids = fields.One2many('leo.unit', 'building_id', string='Units')
+
+    units_count = fields.Integer(
+        string='Units', compute='_get_units_count', store=True,
+    )
+
+    @api.depends('unit_ids')
+    def _get_units_count(self):
+        for record in self:
+            record.units_count = len(record.unit_ids)
+
+    def open_building_units(self):
+        return {
+            'name': "Units",
+            'view_mode': 'tree,form',
+            'res_model': 'leo.unit',
+            'view_id': False,
+            'type': 'ir.actions.act_window',
+            'domain': [('building_id', '=', self.id)],
+        }

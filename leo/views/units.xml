@@ -20,7 +20,7 @@
                             help="Non Commercial Units"/>
                     <filter string="Available Units"
                             name="active_units"
-                            domain="[('active_tenant_id', '=', None)]"
+                            domain="['|',('active_tenant_id', '=', None),('active_tenant_id', '=', 0)]"
                             help="Available Units"/>
                     <filter string="Occupied Units"
                             name="occupied"
@@ -74,7 +74,7 @@
                                 <field name="number_of_bathrooms"/>
                             </group>
                         </group>
-                        <group  class="oe_read_only">
+                        <group class="oe_read_only">
                             <group>
                                 <field name="active_tenant_name"/>
                             </group>

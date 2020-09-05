@@ -60,6 +60,11 @@
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Building form">
                     <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="open_building_units" type="object" class="oe_stat_button" icon="fa-building">
+                                <field name="units_count" string="Units" widget="statinfo"/>
+                            </button>
+                        </div>
                         <group string="Basic Details">
                             <group>
                                 <field name="name"/>
@@ -121,10 +126,22 @@
             </field>
         </record>
 
+        <record model="ir.ui.view" id="building_graph_view">
+            <field name="name">leo.building.graph</field>
+            <field name="model">leo.building</field>
+            <field name="arch" type="xml">
+                <graph string="Units Per Buildings">
+                    <field name="name"/>
+                    <field name="units_count" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+
         <record model="ir.actions.act_window" id="buildings_list_action">
             <field name="name">Buildings</field>
             <field name="res_model">leo.building</field>
-            <field name="view_mode">tree,form,activity</field>
+            <field name="view_mode">tree,form,activity,graph</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add buildings here
                 </p>

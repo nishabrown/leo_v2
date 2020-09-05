@@ -101,7 +101,9 @@ class Tenant(models.Model):
     def _onchange_building_id(self):
         if self.building_id:
             self.show_unit = True
-        return {'domain': {'unit_id': [('building_id', '=', self.building_id.id)]}}
+        return {'domain': {'unit_id': [('building_id', '=', self.building_id.id), '|',
+                                       ('active_tenant_id', '=', None),
+                                       ('active_tenant_id', '=', 0)]}}
 
     @api.onchange('unit_id')
     def _onchange_unit_id(self):
@@ -124,39 +126,39 @@ class Tenant(models.Model):
             self.rent_amount = rent_payable
             self.total_payable_deposit = self.unit_id.initial_deposit
 
-    @api.model
-    def create(self, vals_list):
-        if not vals_list.get('migration', False):
-            vals_list['rent_balance'] = vals_list.get('rent_amount', 0)
-            tenant = super(Tenant, self).create(vals_list)
-            joined_on = datetime.strptime(vals_list.get('joined_on'), "%Y-%m-%d")
-            month = joined_on.month
-            year = joined_on.year
-            time = "{} {}".format(calendar.month_name[month], year)
-            self.env['leo.payment'].create([{
-                'name': uuid.uuid4().hex[:10].upper(),
-                'amount': vals_list.get('rent_amount', 0),
-                'month': str(month),
-                'month_name': calendar.month_name[month],
-                'year': str(year),
-                'date_of_payment': vals_list.get('joined_on'),
-                'type': 'rent',
-                'tenant_id': tenant.id,
-                'time': time
-            }, {
-                'name': uuid.uuid4().hex[:10].upper(),
-                'amount': vals_list.get('total_payable_deposit', 0),
-                'month': str(month),
-                'month_name': calendar.month_name[month],
-                'year': str(year),
-                'date_of_payment': vals_list.get('joined_on'),
-                'type': 'deposit',
-                'tenant_id': tenant.id,
-                'time': time
-            }])
-            tenant.unit_id.active_tenant_id = tenant.id
-            tenant.unit_id.active_tenant_name = tenant.name
-            return tenant
+    # @api.model
+    # def create(self, vals_list):
+    #     if not vals_list.get('migration', False):
+    #         vals_list['rent_balance'] = vals_list.get('rent_amount', 0)
+    #         tenant = super(Tenant, self).create(vals_list)
+    #         joined_on = datetime.strptime(vals_list.get('joined_on'), "%Y-%m-%d")
+    #         month = joined_on.month
+    #         year = joined_on.year
+    #         time = "{} {}".format(calendar.month_name[month], year)
+    #         self.env['leo.payment'].create([{
+    #             'name': uuid.uuid4().hex[:10].upper(),
+    #             'amount': vals_list.get('rent_amount', 0),
+    #             'month': str(month),
+    #             'month_name': calendar.month_name[month],
+    #             'year': str(year),
+    #             'date_of_payment': vals_list.get('joined_on'),
+    #             'type': 'rent',
+    #             'tenant_id': tenant.id,
+    #             'time': time
+    #         }, {
+    #             'name': uuid.uuid4().hex[:10].upper(),
+    #             'amount': vals_list.get('total_payable_deposit', 0),
+    #             'month': str(month),
+    #             'month_name': calendar.month_name[month],
+    #             'year': str(year),
+    #             'date_of_payment': vals_list.get('joined_on'),
+    #             'type': 'deposit',
+    #             'tenant_id': tenant.id,
+    #             'time': time
+    #         }])
+    #         tenant.unit_id.active_tenant_id = tenant.id
+    #         tenant.unit_id.active_tenant_name = tenant.name
+    #         return tenant
 
     def write(self, vals):
         self.unit_id.active_tenant_id = None

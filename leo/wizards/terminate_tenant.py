@@ -21,6 +21,8 @@ class TerminateTenant(models.TransientModel):
                     message='This user has already been terminated', sticky=True)
             if self.termination_period == 'immediately':
                 tenant.terminated_on = self.date
+                tenant.unit_id.active_tenant_name = ''
+                tenant.unit_id.active_tenant_id = None
             elif self.termination_period == 'notice':
                 tenant.request_to_terminate = self.date
         return True
