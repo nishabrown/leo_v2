@@ -74,6 +74,7 @@ class Tenant(models.Model):
     payments_count = fields.Integer(compute='_get_payment_count')
 
     terminated = fields.Boolean(compute='_get_terminated')
+    migration = fields.Boolean(default=False)
 
     def _get_payment_count(self):
         count = self.env['leo.payment'].search_count([('tenant_id', '=', self.id)])

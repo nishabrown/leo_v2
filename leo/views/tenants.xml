@@ -20,6 +20,11 @@
                             name="archived_tenants"
                             domain="[('terminated_on', '!=', None)]"/>
                     <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
+                    <filter name="filter_joined_on" date="joined_on" string="Joined On" default_period="this_month"/>
+                    <filter name="filter_terminated_on" date="terminated_on" string="Terminated On"
+                            default_period="this_month"/>
+                    <filter name="filter_request_to_terminate" date="request_to_terminate" string="Requested to Terminate On"
+                            default_period="this_month"/>
                 </search>
             </field>
         </record>
