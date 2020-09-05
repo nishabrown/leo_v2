@@ -35,19 +35,6 @@
                     <field name="location"/>
                     <field name="landlord_name"/>
                     <field name="landlord_mobile"/>
-                    <field name="caretaker_name"/>
-                    <field name="caretaker_mobile"/>
-                    <field name="guard_name"/>
-                    <field name="guard_mobile"/>
-                    <field name="account_name"/>
-                    <field name="account_number"/>
-                    <field name="bank"/>
-                    <field name="bank_branch"/>
-                    <field name="rent_due_date"/>
-                    <field name="penalty"/>
-                    <field name="water_deposit"/>
-                    <field name="notice_period_in_weeks"/>
-                    <field name="income_payment_balance"/>
                 </tree>
             </field>
         </record>
@@ -111,8 +98,27 @@
                                 <field name="building_commission_ids" widget="one2many_list"
                                        options="{'create_text': 'Add Commission'}">
                                     <tree editable="bottom">
+                                        <control>
+                                            <create
+                                                    string="Add commission"
+                                            />
+                                        </control>
                                         <field name="unit_type_id"/>
                                         <field name="amount"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Let Income">
+                                <field name="let_income_ids" widget="one2many_list">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create
+                                                    string="Add let income"
+                                            />
+                                        </control>
+                                        <field name="unit_type_id"/>
+                                        <field name="percentage_charge"/>
+                                        <field name="duration_in_months"/>
                                     </tree>
                                 </field>
                             </page>

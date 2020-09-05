@@ -12,3 +12,6 @@ access_building_income_payment,leo.building.income.payment,model_leo_building_in
 access_unit_occupation,leo.unit.occupation,model_leo_unit_occupation,leo_manager,1,1,1,1
 access_tenant_next_of_kin,leo.tenant.next_of_kin,model_leo_tenant_next_of_kin,leo_manager,1,1,1,1
 access_monthly_income,leo.monthly_income,model_leo_monthly_income,leo_manager,1,1,1,1
+access_let_income,leo.let.income,model_leo_let_income,leo_manager,1,1,1,1
+access_users,res.users,base.model_res_users,leo_manager,1,1,1,1
+access_company,res.company,base.model_res_company,leo_manager,1,1,0,0

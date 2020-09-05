@@ -11,3 +11,4 @@ from . import building_income_payment
 from . import unit_occupation
 from . import tenant_next_of_kin
 from . import monthly_income
+from . import let_income

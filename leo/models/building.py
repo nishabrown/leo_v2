@@ -36,6 +36,7 @@ class Building(models.Model):
     notice_period_in_weeks = fields.Integer(string='Contract Termination Notice In Weeks')
     income_payment_balance = fields.Float(string='Income Payment Balance')
     building_commission_ids = fields.One2many('leo.building.commission', 'building_id', 'Commissions')
+    let_income_ids = fields.One2many('leo.let.income', 'building_id', 'Let Income')
     unit_ids = fields.One2many('leo.unit', 'building_id', string='Units')
 
     units_count = fields.Integer(

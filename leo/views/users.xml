@@ -7,5 +7,20 @@
                   web_icon="leo,static/description/users.png"
                   action="base.action_res_users"
                   groups="leo_manager"/>
+
+        <record id="view_users_form2" model="ir.ui.view">
+            <field name="name">res.users.form</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <!-- find field description and add the field
+                     idea_ids after it -->
+                <xpath expr="//group[@groups='base.group_no_one']" position="replace">
+                </xpath>
+                <xpath expr="//page[@name='access_rights']" position="replace">
+
+                </xpath>
+            </field>
+        </record>
     </data>
 </odoo>
