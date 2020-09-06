@@ -25,7 +25,7 @@
             <field name="priority" eval="1"/>
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
-                <tree string="Income Payments">
+                <tree string="Income Payments" limit="20">
                     <field name="building_id"/>
                     <field name="time"/>
                     <field name="estimated_commission"  sum="Estimated Commission"/>

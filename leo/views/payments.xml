@@ -18,10 +18,12 @@
                     <filter string="Deposit Payments"
                             name="deposit_payments"
                             domain="[('type', '=', 'deposit')]"/>
+                    <filter name="filter_date_of_payment" date="date_of_payment" string="Date Of Payment" default_period="this_month"/>
                     <filter string="Tenant" name="tenant_id" domain="[]" context="{'group_by': 'tenant_id'}"/>
                     <filter string="Month" name="month_name" domain="[]" context="{'group_by': 'month_name'}"/>
                     <filter string="Year" name="year" domain="[]" context="{'group_by': 'year'}"/>
-                    <filter string="Date Of Payment" name="date_of_payment" domain="[]" context="{'group_by': 'date_of_payment'}"/>
+                    <filter string="Date Of Payment" name="date_of_payment" domain="[]"
+                            context="{'group_by': 'date_of_payment'}"/>
                 </search>
             </field>
         </record>
@@ -32,7 +34,7 @@
             <field name="priority" eval="1"/>
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
-                <tree string="Payments">
+                <tree string="Payments" limit="20">
                     <field name="name"/>
                     <field name="tenant_id"/>
                     <field name="amount" sum="Total Rent Payment"/>

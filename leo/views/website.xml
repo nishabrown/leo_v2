@@ -7,7 +7,7 @@
                   groups="leo_manager"/>
         <menuitem name="Website"
             id="menu_website_configuration"
-            sequence="9"
+            sequence="10"
             groups="group_discuss_hide"
             web_icon="website,static/description/icon.png"/>
     </data>

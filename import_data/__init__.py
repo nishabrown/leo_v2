@@ -61,6 +61,23 @@ def import_units(data, odoo, building_id):
     print('finished import units')
 
 
+def import_income(data, odoo, building_id):
+    print('importting income')
+    model = odoo.env['leo.monthly.income']
+    for item in data:
+        model.create({
+            'month': str(item['month']),
+            'month_name': item['month_name'],
+            'year': str(item['year']),
+            'building_id': building_id,
+            'actual_commission': item['actual_commission'],
+            'estimated_commission': item['estimated_commission'],
+            'actual_let_income': item['actual_let_income'],
+            'estimated_let_income': item['estimated_let_income'],
+        })
+    print('finished import income')
+
+
 def get_datetime(field):
     if field:
         try:
@@ -70,13 +87,62 @@ def get_datetime(field):
     return None
 
 
+def import_payments(data, odoo, tenant_id):
+    print('importing payments')
+    model = odoo.env['leo.payment']
+    for item in data:
+        model.create({
+            'name': item['number'],
+            'amount': float(item['amount']),
+            'month': str(item['month']),
+            'month_name': item['month_name'],
+            'year': item['year'],
+            'date_of_payment': item['date_of_payment'],
+            'type': item['type'],
+            'balance_after_payments': float(item['balance_after_payments']),
+            'tenant_id': tenant_id,
+            'time': "{} {}".format(item['month_name'], item['year'])
+        })
+    print('finished importing payments')
+
+
+def import_next_of_kin(data, odoo, tenant_id):
+    print('importing next of kin')
+    model = odoo.env['leo.tenant.next_of_kin']
+    for item in data:
+        model.create({
+            'name': item['name'],
+            'relation': item['relation'],
+            'place_of_work': item['place_of_work'],
+            'phone_number': item['telephone'],
+            'tenant_id': tenant_id,
+        })
+    print('finished importing next of kin')
+
+
+def import_occupation_records(data, odoo, tenant_id, building_id):
+    print('importing tenant unit occupation')
+    model = odoo.env['leo.unit.occupation']
+    for item in data:
+        unit_name = item['unit']['name']
+        unit = odoo.env['leo.unit'].search([('name', '=', unit_name), ('building_id', '=', building_id)])
+        model.create({
+            'tenant_name': item['tenant_name'],
+            'month': str(item['month']),
+            'month_name': item['month_name'],
+            'year': str(item['year']),
+            'tenant_id': tenant_id,
+            'unit_id': unit[0]
+        })
+    print('finished importing unit occupation')
+
+
 def import_tenants(data, odoo, building_id):
     print('importting tenants')
     model = odoo.env['leo.tenant']
     for item in data:
         unit_name = item['unit']['name']
         unit = odoo.env['leo.unit'].search([('name', '=', unit_name), ('building_id', '=', building_id)])
-        print(unit)
         tenant_id = model.create({
             'name': item['name'],
             'id_no': item['id_no'],
@@ -101,6 +167,10 @@ def import_tenants(data, odoo, building_id):
             'show_unit': True,
             'migration': True,
         })
+        import_payments(item['payments'], odoo, tenant_id)
+        import_next_of_kin(item['next_of_kin'], odoo, tenant_id)
+        import_occupation_records(item['unit_occupation'], odoo, tenant_id, building_id)
+
         if not item['terminated_on']:
             odoo.env['leo.unit'].write(unit, {
                 'active_tenant_id': tenant_id,
@@ -138,19 +208,26 @@ def import_buildings(data, odoo):
         })
         import_units(item['units'], odoo, building)
         import_tenants(item['tenants'], odoo, building)
+        import_income(item['incomes'], odoo, building)
     print('finished import buildings')
 
 
 # delete exisiting records first
 print('delete foreign key records first')
+occupation = odoo.env['leo.unit.occupation'].search([])
+odoo.execute_kw('leo.unit.occupation', 'unlink', [occupation])
 units = odoo.env['leo.unit'].search([])
 odoo.execute_kw('leo.unit', 'unlink', [units])
+next_of_kin = odoo.env['leo.tenant.next_of_kin'].search([])
+odoo.execute_kw('leo.tenant.next_of_kin', 'unlink', [next_of_kin])
 monthly_income = odoo.env['leo.monthly.income'].search([])
 odoo.execute_kw('leo.monthly.income', 'unlink', [monthly_income])
 payments = odoo.env['leo.payment'].search([])
 odoo.execute_kw('leo.payment', 'unlink', [payments])
 tenants = odoo.env['leo.tenant'].search([])
 odoo.execute_kw('leo.tenant', 'unlink', [tenants])
+income = odoo.env['leo.monthly.income'].search([])
+odoo.execute_kw('leo.monthly.income', 'unlink', [income])
 #  fetch export data
 
 response = requests.get(host + '/export-data')
