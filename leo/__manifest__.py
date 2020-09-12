@@ -27,6 +27,7 @@
         'wizards/create_payment.xml',
         'wizards/update_rent_due.xml',
         'wizards/terminate_tenant.xml',
+        'wizards/print_receipt.xml',
 
         'data/actions.xml',
 

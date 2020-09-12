@@ -1,5 +1,6 @@
-import uuid
 import calendar
+
+import requests
 
 from odoo import models, fields, api
 from .tenant import MONTHS
@@ -93,7 +94,6 @@ class Payment(models.Model):
 
         income = self.env['leo.monthly.income'] \
             .search([('month', '=', month), ('year', '=', year), ('building_id', '=', building_id)], limit=1)
-        print(income, 'income')
         if income.exists():
             if action == 'add':
                 income.actual_commission = income.actual_commission + commission
@@ -111,3 +111,45 @@ class Payment(models.Model):
             building.income_payment_balance = building.income_payment_balance + commission
         else:
             building.income_payment_balance = building.income_payment_balance - commission
+
+    def print_receipts(self):
+        payment_ids_to_print = []
+        receipts = []
+        for receipt in self:
+            if receipt.id not in payment_ids_to_print:
+                # find other payments by this tenant on this date
+                payments = self.search(
+                    [('tenant_id', '=', receipt.tenant_id.id), ('date_of_payment', '=', receipt.date_of_payment)])
+                total = 0
+                current_payments = []
+                for payment in payments:
+                    total += payment.amount
+                    payment_ids_to_print.append(payment.id)
+                    current_payments.append({
+                        'number': payment.name,
+                        'building_name': payment.tenant_id.building_id.name,
+                        'date_of_payment': payment.date_of_payment.strftime('%d/%m/%Y'),
+                        'tenant_name': payment.tenant_id.name,
+                        'unit_name': payment.tenant_id.unit_id.name,
+                        'from_month': "Period" if payment.from_month else "Month",
+                        'type': payment.type,
+                        'from_month_name': payment.from_month_name,
+                        'from_year': payment.from_year,
+                        'to_month_name': payment.to_month_name,
+                        'to_year': payment.to_year,
+                        'month_name': payment.month_name,
+                        'year': payment.year,
+                        'amount': payment.amount,
+                        'balance_after_payments': payment.balance_after_payments,
+                        'created_by': payment.create_uid.name
+                    })
+                receipts.append({
+                    'total': total,
+                    'payments': current_payments
+                })
+        response = requests.post('http://localhost:8000/api/print-receipt', json=receipts)  # todo change the base url
+        return {
+            "type": "ir.actions.act_url",
+            "url": "http://localhost:8000/api/download-receipt/{}".format(response.json()),  # todo change the base url
+            "target": "new",
+        }
