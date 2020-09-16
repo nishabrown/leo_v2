@@ -148,9 +148,9 @@ class Payment(models.Model):
                     'total': total,
                     'payments': current_payments
                 })
-        response = requests.post('http://localhost:8000/api/print-receipt', json=receipts)  # todo change the base url
+        response = requests.post('https://legacy.leo-realtors.co.ke/api/print-receipt', json=receipts)
         return {
             "type": "ir.actions.act_url",
-            "url": "http://localhost:8000/api/download-receipt/{}".format(response.json()),  # todo change the base url
+            "url": "https://legacy.leo-realtors.co.ke/api/download-receipt/{}".format(response.json()),
             "target": "new",
         }
