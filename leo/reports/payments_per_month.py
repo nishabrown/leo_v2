@@ -101,7 +101,6 @@ class PaymentPerMonthReport(models.AbstractModel):
 
     @api.model
     def _get_report_values(self, docids, data=None):
-        print(data['report_data'])
         return {
             'doc_model': 'leo.building',
             'data': data['report_data'],
