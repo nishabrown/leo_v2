@@ -3,13 +3,13 @@ from datetime import datetime
 import odoorpc
 import requests
 
-host = 'http://localhost:8000'
+host = 'https://legacy.leo-realtors.co.ke'
 
 # Prepare the connection to the server
-odoo = odoorpc.ODOO('localhost', port=8069)
+odoo = odoorpc.ODOO('www.app.leo-realtors.co.ke', 'jsonrpc+ssl', port=443)
 
 # Login
-odoo.login('leo', 'admin', 'admin')
+odoo.login('leo', 'admin', '0F9wkmjyaAth')
 
 
 def import_amenities(data, odoo):
