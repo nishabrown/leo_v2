@@ -19,6 +19,15 @@
                 <script type="text/javascript" src="/leo/static/src/js/title.js"></script>
             </xpath>
         </template>
+        <template id="report_saleorder_style" inherit_id="web.report_assets_common">
+            <xpath expr="script[last()]" position="after">
+                <style>
+                    * {
+                    font-size: 12px !important;
+                    }
+                </style>
+            </xpath>
+        </template>
 
     </data>
 </odoo>

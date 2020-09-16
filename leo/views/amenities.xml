@@ -27,7 +27,7 @@
         <!-- top level menu: no parent -->
         <menuitem name="Amenities"
                   id="main_amenities_menu"
-                  sequence="9"
+                  sequence="10"
                   web_icon="leo,static/description/amenities.png"
                   action="amenities_list_action"
                   groups="leo_manager"/>

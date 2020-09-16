@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <report
+                id="payment_per_month"
+                string="Payments per Month"
+                model="leo.building"
+                report_type="qweb-pdf"
+                name="leo.payments_per_month_report"
+                file="leo.payments_per_month_report"/>
+        
+        <record id="create_payment_per_month_view" model="ir.ui.view">
+            <field name="name">payment.per.month.form</field>
+            <field name="model">leo.reports.payment.per.month</field>
+            <field name="arch" type="xml">
+                <form string="Payments per Month">
+                    <group>
+                        <group>
+                            <field name="month"/>
+                            <field name="building_id"/>
+                        </group>
+                        <group>
+                            <field name="year"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="generate_report" string="Generate Report" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="create_payment_per_month_action">
+            <field name="name">Payment per Month Report</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">leo.reports.payment.per.month</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="create_payment_per_month_view"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

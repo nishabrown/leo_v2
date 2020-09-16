@@ -180,6 +180,21 @@ def import_tenants(data, odoo, building_id):
     print('finished import units')
 
 
+def import_commissions(data, odoo, building_id):
+    print('importting commissions')
+    model = odoo.env['leo.building.commission']
+    for item in data:
+        unit_type_name = item['unit_type']['title']
+        unit_type_id = odoo.env['leo.unit.type'].search([('name', '=', unit_type_name)])
+        model.create({
+            'building_id': building_id,
+            'unit_type_id': unit_type_id[0],
+            'amount': item['commission']
+        })
+
+    print('finished commissions')
+
+
 def import_buildings(data, odoo):
     print('importting buildings')
     model = odoo.env['leo.building']
@@ -206,6 +221,7 @@ def import_buildings(data, odoo):
             'notice_period_in_weeks': item['notice_period_in_weeks'],
             'income_payment_balance': item['income_payment_balance'],
         })
+        import_commissions(item['commissions'], odoo, building)
         import_units(item['units'], odoo, building)
         import_tenants(item['tenants'], odoo, building)
         import_income(item['incomes'], odoo, building)
@@ -216,6 +232,8 @@ def import_buildings(data, odoo):
 print('delete foreign key records first')
 occupation = odoo.env['leo.unit.occupation'].search([])
 odoo.execute_kw('leo.unit.occupation', 'unlink', [occupation])
+commission = odoo.env['leo.building.commission'].search([])
+odoo.execute_kw('leo.building.commission', 'unlink', [commission])
 units = odoo.env['leo.unit'].search([])
 odoo.execute_kw('leo.unit', 'unlink', [units])
 next_of_kin = odoo.env['leo.tenant.next_of_kin'].search([])

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem name="Reports"
+                  id="view_reports_menu"
+                  sequence="6"
+                  parent="base.menu_board_root"/>
+        <menuitem name="Payment per Month Report"
+                  id="payment_per_month_menu"
+                  sequence="1"
+                  action="create_payment_per_month_action"
+                  parent="view_reports_menu"/>
+    </data>
+</odoo>

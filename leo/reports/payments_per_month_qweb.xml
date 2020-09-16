@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="payments_per_month_report">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <br/>
+                <h5 class="text-center text-uppercase">
+                    <u>Payments per month for the month of <t t-esc="month_name"/>, the year <t t-esc="year"/>
+                        for <t
+                                t-esc="building_name"/></u>
+                </h5>
+                <table class="table" style="font-size=12px!important;">
+                    <thead>
+                        <tr>
+                            <th style="font-size=12px!important;"><t t-esc="month_name"/> <t t-esc="year"/></th>
+                            <th style="font-size=12px!important;">Suite</th>
+                            <th style="font-size=12px!important;">Tenant Name</th>
+                            <th style="font-size=12px!important;">Rent Arrears</th>
+                            <th style="font-size=12px!important;">Penalty</th>
+                            <th style="font-size=12px!important;">Monthly Rent</th>
+                            <th style="font-size=12px!important;">Deposit Paid</th>
+                            <th style="font-size=12px!important;">Total Due</th>
+                            <th style="font-size=12px!important;">Rent Paid</th>
+                            <th style="font-size=12px!important;">Arrears</th>
+                            <th style="font-size=12px!important;">MGT Fee</th>
+                            <th style="font-size=12px!important;">Rent Deposit</th>
+                            <th style="font-size=12px!important;">Amount Banked</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="data" t-as="item">
+                            <tr>
+                                <td>
+
+                                </td>
+                                <td style="font-size=12px!important;"><t t-esc="item['suite']"/></td>
+                                <td style="font-size=12px!important;"><t t-esc="item['tenant']"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['rent_arrears'])"/></td>
+                                <td style="font-size=12px!important;">KES. -</td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['rent_per_month'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['initial_deposit'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['total_due'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['rent_paid'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['arrears'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['rent_paid'] * (item['commission_percent'] / 100))"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['deposit_paid'])"/></td>
+                                <td style="font-size=12px!important;">KES. <t
+                                        t-esc="'{0:,.0f}'.format(item['amount_banked'])"/></td>
+                            </tr>
+                        </t>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['rent_arrears'])"/></th>
+                            <th>KES. 0</th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['rent_per_month'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['initial_deposit'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['total_due'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['rent_paid'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['arrears'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['mgt_fee'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['deposit_paid'])"/></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['amount_banked'])"/></th>
+                        </tr>
+                        <tr>
+                            <td colspan="13"></td>
+                        </tr>
+                        <tr>
+                            <th>Total</th>
+                            <th>
+                            </th>
+                            <th colspan="7">
+                                Remarks
+                            </th>
+                            <th></th>
+                            <th>Deposit Received</th>
+                            <th></th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['initial_deposit'])"/></th>
+                        </tr>
+                        <tr>
+                            <th colspan="9"></th>
+                            <th></th>
+                            <th colspan="2">Gross Amount Paid (ex. VAT)</th>
+                            <th>KES. <t t-esc="'{0:,.0f}'.format(totals['rent_paid'])"/></th>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </t>
+    </template>
+
+</odoo>

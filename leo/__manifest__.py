@@ -46,7 +46,11 @@
         'views/payments.xml',
         'views/income.xml',
         'views/website.xml',
-        'views/companies.xml'
+        'views/companies.xml',
+        'reports/payments_per_month.xml',
+        'reports/reports.xml',
+
+        'reports/payments_per_month_qweb.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
