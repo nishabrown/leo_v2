@@ -79,9 +79,18 @@
                             <th>Total</th>
                             <th>
                             </th>
-                            <th colspan="7">
+                            <th colspan="1">
                                 Remarks
                             </th>
+                            <td colspan="6">
+                                <ul>
+                                    <t t-foreach="notes" t-as="note">
+                                        <li>
+                                            <t t-raw="note['body']"></t>
+                                        </li>
+                                    </t> 
+                                </ul>
+                            </td>
                             <th></th>
                             <th>Deposit Received</th>
                             <th></th>

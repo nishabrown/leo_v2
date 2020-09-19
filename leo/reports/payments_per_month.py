@@ -12,6 +12,70 @@ class PaymentPerMonth(models.TransientModel):
     year = fields.Char(required=True)
     building_id = fields.Many2one('leo.building', 'Building', required=True)
 
+    def fetch_report_notes(self):
+        sql_query = """
+                -- buildings
+        select mm.body, mm.create_date
+        from mail_message mm
+                 inner join mail_message_subtype mms on mm.subtype_id = mms.id
+        where message_type = 'comment'
+          and mms.name = 'Note'
+          and EXTRACT(month FROM "date") = %(month)s
+          AND EXTRACT(year FROM "date") = %(year)s
+          and model = 'leo.building'
+          and res_id in (select lb.id
+                         from leo_building lb
+                         where lb.id = %(building_id)s)
+        union
+        -- units
+        select mm.body, mm.create_date
+        from mail_message mm
+                 inner join mail_message_subtype mms on mm.subtype_id = mms.id
+        where message_type = 'comment'
+          and mms.name = 'Note'
+          and EXTRACT(month FROM "date") = %(month)s
+          AND EXTRACT(year FROM "date") = %(year)s
+          and model = 'leo.unit'
+          and res_id in (select lt.id
+                         from leo_unit lt
+                                  join leo_building lb on lt.building_id = lb.id
+                         where lb.id = %(building_id)s)
+        union
+        -- tenants
+        select mm.body, mm.create_date
+        from mail_message mm
+                 inner join mail_message_subtype mms on mm.subtype_id = mms.id
+        where message_type = 'comment'
+          and mms.name = 'Note'
+          and EXTRACT(month FROM "date") = %(month)s
+          AND EXTRACT(year FROM "date") = %(year)s
+          and model = 'leo.tenant'
+          and res_id in (select lt.id
+                         from leo_tenant lt
+                                  join leo_building lb on lt.building_id = lb.id
+                         where lb.id = %(building_id)s)
+        union
+        -- payments
+        select mm.body, mm.create_date
+        from mail_message mm
+                 inner join mail_message_subtype mms on mm.subtype_id = mms.id
+        where message_type = 'comment'
+          and mms.name = 'Note'
+          and EXTRACT(month FROM "date") = %(month)s
+          AND EXTRACT(year FROM "date") = %(year)s
+          and model = 'leo.payment'
+          and res_id in (select lp.id
+                         from leo_payment lp
+                                  join leo_tenant lt on lp.tenant_id = lt.id
+                                  join leo_building lb on lt.building_id = lb.id
+                         where lb.id = %(building_id)s)
+        order by create_date desc;
+        """
+        self.env.cr.execute(sql_query, {'month': int(self.month),
+                                        'year': int(self.year),
+                                        'building_id': self.building_id.id})
+        return self.env.cr.dictfetchall()
+
     def fetch_report(self):
         sql_query = """
         SELECT DISTINCT COALESCE(p.amount, 0)                 AS rent_paid,
@@ -85,9 +149,11 @@ WHERE b.id = %(building_id)s
             total_amounts['mgt_fee'] += item['rent_paid'] * (item['commission_percent'] / 100)
             total_amounts['deposit_paid'] += item['deposit_paid']
             total_amounts['amount_banked'] += item['amount_banked']
+
         data = {
             'model': 'leo.building',
             'report_data': self.fetch_report(),
+            'notes': self.fetch_report_notes(),
             'totals': total_amounts,
             'month_name': calendar.month_name[int(self.month)],
             'year': self.year,
@@ -98,12 +164,14 @@ WHERE b.id = %(building_id)s
 
 class PaymentPerMonthReport(models.AbstractModel):
     _name = 'report.leo.payments_per_month_report'
+    _description = "payments per month report"
 
     @api.model
     def _get_report_values(self, docids, data=None):
         return {
             'doc_model': 'leo.building',
             'data': data['report_data'],
+            'notes': data['notes'],
             'totals': data['totals'],
             'month_name': data['month_name'],
             'year': data['year'],
