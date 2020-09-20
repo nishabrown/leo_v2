@@ -1,0 +1,12 @@
+<odoo>
+    <data>
+        <!-- top level menu: no parent -->
+
+        <menuitem id="menu_management" name="Management" sequence="1"
+                  web_icon="leo,static/description/management.png"
+                  groups="leo_manager"/>
+        <menuitem id="menu_management_configuration" name="Configuration" sequence="6"
+                  parent="menu_management"
+                  groups="leo_manager"/>
+    </data>
+</odoo>

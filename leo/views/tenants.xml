@@ -23,7 +23,8 @@
                     <filter name="filter_joined_on" date="joined_on" string="Joined On" default_period="this_month"/>
                     <filter name="filter_terminated_on" date="terminated_on" string="Terminated On"
                             default_period="this_month"/>
-                    <filter name="filter_request_to_terminate" date="request_to_terminate" string="Requested to Terminate On"
+                    <filter name="filter_request_to_terminate" date="request_to_terminate"
+                            string="Requested to Terminate On"
                             default_period="this_month"/>
                 </search>
             </field>
@@ -198,7 +199,7 @@
         <menuitem name="Tenants"
                   id="main_tenants_menu"
                   sequence="3"
-                  web_icon="leo,static/description/tenants.png"
+                  parent="menu_management"
                   action="tenants_list_action"
                   groups="leo_manager"/>
     </data>

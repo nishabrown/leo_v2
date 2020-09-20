@@ -17,7 +17,7 @@
     # any module necessary for this one to work correctly
     'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'odoo-debrand', 'board', 'odoo_web_login',
                 'web_tree_many2one_clickable', 'web_notify', 'auth_session_timeout',
-                'disable_odoo_online', 'website'],
+                'disable_odoo_online', 'website', 'contacts'],
 
     # always loaded
     'data': [
@@ -30,7 +30,7 @@
         'wizards/print_receipt.xml',
 
         'data/actions.xml',
-
+        'views/management.xml',
         'views/views.xml',
         'views/templates.xml',
         'views/amenities.xml',
@@ -50,7 +50,9 @@
         'reports/payments_per_month.xml',
         'reports/reports.xml',
 
-        'reports/payments_per_month_qweb.xml'
+        'reports/payments_per_month_qweb.xml',
+        'data/data.xml',
+        'views/valuation.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode

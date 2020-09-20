@@ -67,7 +67,7 @@
         <menuitem name="Commissions per Building Unit Type"
                   id="main_building_commissions_menu"
                   sequence="2"
-                  parent="main_buildings_parent_menu"
+                  parent="main_buildings_menu"
                   action="building_commissions_list_action"
                   groups="leo_manager"/>
     </data>

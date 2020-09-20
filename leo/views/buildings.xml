@@ -157,15 +157,14 @@
 
         <!-- top level menu: no parent -->
         <menuitem name="Buildings"
-                  sequence="1"
-                  id="main_buildings_parent_menu"
-                  web_icon="leo,static/description/buildings.png"
-                  groups="leo_manager"/>
-        <menuitem name="Buildings"
                   id="main_buildings_menu"
                   sequence="1"
-                  parent="main_buildings_parent_menu"
-                  action="buildings_list_action"
+                  parent="menu_management"
                   groups="leo_manager"/>
+        <menuitem name="Buildings"
+                  id="buildings"
+                  sequence="1"
+                  parent="main_buildings_menu"
+                  action="buildings_list_action"/>
     </data>
 </odoo>

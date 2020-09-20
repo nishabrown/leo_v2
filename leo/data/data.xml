@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <delete model="ir.ui.menu" id="contacts.menu_contacts"/>
+        <delete model="ir.ui.menu" id="contacts.menu_localisation"/>
+        <delete model="ir.ui.menu" id="contacts.menu_country_partner"/>
+        <delete model="ir.ui.menu" id="contacts.menu_country_group"/>
+        <delete model="ir.ui.menu" id="contacts.menu_country_state_partner"/>
+    </data>
+</odoo>

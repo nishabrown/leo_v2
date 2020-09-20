@@ -106,8 +106,7 @@
         <menuitem name="Units"
                   id="main_units_menu"
                   sequence="2"
-                  web_icon="leo,static/description/units.png"
-                  action="units_list_action"
-                  groups="leo_manager"/>
+                  parent="menu_management"
+                  action="units_list_action"/>
     </data>
 </odoo>

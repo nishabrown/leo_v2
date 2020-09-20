@@ -95,8 +95,8 @@
         <!-- top level menu: no parent -->
         <menuitem name="Payments"
                   id="main_payments_menu"
+                  parent="menu_management"
                   sequence="4"
-                  web_icon="leo,static/description/payments.png"
                   action="payments_list_action"
                   groups="leo_manager"/>
     </data>

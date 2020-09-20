@@ -78,8 +78,8 @@
         <!-- top level menu: no parent -->
         <menuitem name="Unit Types"
                   id="main_unit_types_menu"
-                  sequence="11"
-                  web_icon="leo,static/description/unit_types.png"
+                  parent="menu_management_configuration"
+                  sequence="1"
                   action="unit_types_list_action"
                   groups="leo_manager"/>
     </data>

@@ -92,8 +92,8 @@
         <!-- top level menu: no parent -->
         <menuitem name="Income"
                   id="main_income_menu"
+                  parent="menu_management"
                   sequence="5"
-                  web_icon="leo,static/description/incomes.png"
                   action="income_list_action"
                   groups="leo_manager"/>
     </data>
