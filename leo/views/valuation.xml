@@ -12,6 +12,7 @@
                   sequence="1"/>
         <menuitem id="contacts.res_partner_menu_config"
                   name="Configuration"
+                  groups="leo_manager"
                   parent="menu_valuation"
                   sequence="10"/>
     </data>

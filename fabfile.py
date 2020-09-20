@@ -31,6 +31,6 @@ def _reload_command():
 def _update_packages():
     with warn_only():
         run(
-            "/home/lex/odoo_env/bin/python /home/lex/odoo/odoo-bin -u base "
+            "/home/lex/odoo_env/bin/python /home/lex/odoo/odoo-bin -u base,leo "
             "--no-database-list -d leo --http-port 8070 --longpolling-port 8073 --stop-after-init"
         )

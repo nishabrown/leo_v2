@@ -32,7 +32,7 @@
         </record>
 
         <record model="ir.actions.act_window" id="create_payment_per_month_action">
-            <field name="name">Payment per Month Report</field>
+            <field name="name">Management Report</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">leo.reports.payment.per.month</field>
             <field name="view_mode">form</field>
