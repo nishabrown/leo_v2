@@ -53,7 +53,8 @@
         'reports/payments_per_month_qweb.xml',
         'data/data.xml',
         'views/valuation.xml',
-        'views/invoices.xml'
+        'views/invoices.xml',
+        'views/invoices_payments.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode

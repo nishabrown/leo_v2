@@ -1,0 +1,93 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="invoice_payments_search">
+            <field name="name">Invoice Payment search</field>
+            <field name="model">leo.invoice.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="invoice_id"/>
+                    <field name="contact_id"/>
+                    <filter name="filter_date" date="date" string="Date of Payment" default_period="this_month"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="invoice_payments_list">
+            <field name="name">invoice payments list</field>
+            <field name="model">leo.invoice.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Invoice Payment" limit="20">
+                    <field name="contact_id"/>
+                    <field name="invoice_id"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="date"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="invoice_payments_form">
+            <field name="name">invoice payments form</field>
+            <field name="model">leo.invoice.payment</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Payment form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="contact_id"/>
+                            </group>
+                            <group>
+                                <field name="invoice_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="amount"/>
+                            </group>
+                            <group>
+                                <field name="date"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="invoice_total"/>
+                            </group>
+                            <group>
+                                <field name="balance"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="invoice_payments_list_action">
+            <field name="name">Invoice Payments</field>
+            <field name="res_model">leo.invoice.payment</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add invoices payments here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Invoices Payments"
+                  id="main_invoice_payments_menu"
+                  parent="menu_valuation"
+                  sequence="3"
+                  action="invoice_payments_list_action"/>
+    </data>
+</odoo>
