@@ -9,6 +9,7 @@ class Invoice(models.Model):
     _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     number = fields.Char(required=True)
+    contact_id = fields.Many2one('res.partner', string='Contact', required=True)
     date = fields.Date(required=True)
     due_date = fields.Date()
     message = fields.Html()

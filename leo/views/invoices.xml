@@ -8,6 +8,7 @@
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <search>
                     <field name="number"/>
+                    <field name="contact_id"/>
                     <filter name="filter_date" date="date" string="Date" default_period="this_month"/>
                     <filter name="filter_due_date" date="due_date" string="Due Date" default_period="this_month"/>
                 </search>
@@ -22,6 +23,7 @@
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <tree string="Invoices" limit="20">
                     <field name="number"/>
+                    <field name="contact_id"/>
                     <field name="date"/>
                     <field name="due_date"/>
                     <field name="total" sum="Total"/>
@@ -42,6 +44,11 @@
                         <group>
                             <group>
                                 <field name="number"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="contact_id"/>
                             </group>
                             <group>
                                 <field name="tax_percentage"/>
