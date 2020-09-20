@@ -1,0 +1,110 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="invoices_search">
+            <field name="name">Invoice search</field>
+            <field name="model">leo.invoice</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="number"/>
+                    <filter name="filter_date" date="date" string="Date" default_period="this_month"/>
+                    <filter name="filter_due_date" date="due_date" string="Due Date" default_period="this_month"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="invoices_list">
+            <field name="name">invoices list</field>
+            <field name="model">leo.invoice</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Invoices" limit="20">
+                    <field name="number"/>
+                    <field name="date"/>
+                    <field name="due_date"/>
+                    <field name="total" sum="Total"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="invoices_form">
+            <field name="name">invoices form</field>
+            <field name="model">leo.invoice</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Payment form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="number"/>
+                            </group>
+                            <group>
+                                <field name="tax_percentage"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="date"/>
+                            </group>
+                            <group>
+                                <field name="due_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="particulars" string="Particulars">
+                                <field name="particular_ids" widget="one2many_list">
+                                    <tree editable="bottom">
+                                        <control>
+                                            <create
+                                                    string="Add particular"
+                                            />
+                                        </control>
+                                        <field name="name"/>
+                                        <field name="quantity"/>
+                                        <field name="unit_price"/>
+                                        <field name="amount"/>
+                                    </tree>
+                                </field>
+                                <group class="oe_subtotal_footer">
+                                    <field name="amount_before_tax"/>
+                                    <field name="total_tax"/>
+                                    <field name="total" class="oe_subtotal_footer_separator"/>
+                                </group>
+                            </page>
+                            <page name="message" string="Message">
+                                <field name="message"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="invoices_list_action">
+            <field name="name">Invoices</field>
+            <field name="res_model">leo.invoice</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add invoices here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Invoices"
+                  id="main_invoices_menu"
+                  parent="menu_valuation"
+                  sequence="2"
+                  action="invoices_list_action"/>
+    </data>
+</odoo>
