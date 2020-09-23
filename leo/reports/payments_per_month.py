@@ -101,7 +101,7 @@ class PaymentPerMonth(models.TransientModel):
                     SELECT COALESCE(SUM(pm.amount), 0)
                     FROM leo_payment pm
                     WHERE EXTRACT(MONTH FROM pm.date_of_payment) = %(month)s
-                      AND EXTRACT(MONTH FROM pm.date_of_payment) = %(year)s
+                      AND EXTRACT(YEAR FROM pm.date_of_payment) = %(year)s
                       AND pm.tenant_id = t.id
                 )                                     AS amount_banked,
                 COALESCE(t.total_payable_deposit, 0)  AS deposit_paid
