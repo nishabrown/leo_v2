@@ -6,7 +6,7 @@
             <t t-call="web.external_layout">
                 <br/>
                 <h5 class="text-center text-uppercase">
-                    <u>Payments per month for the month of <t t-esc="month_name"/>, the year <t t-esc="year"/>
+                    <u>Management report for the month of <t t-esc="month_name"/>, the year <t t-esc="year"/>
                         for <t
                                 t-esc="building_name"/></u>
                 </h5>
