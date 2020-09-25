@@ -86,24 +86,18 @@ class PaymentPerMonth(models.TransientModel):
                 u.rent_per_month,
                 u.initial_deposit                     AS initial_deposit,
                 u.name                                AS suite,
-                (
-                    u.rent_per_month + u.initial_deposit
-                    )                                 AS total_due,
-                COALESCE(t.rent_balance, 0)           AS rent_arrears,
+                (u.rent_per_month + u.initial_deposit) AS total_due,
+                COALESCE(t.rent_balance, 0) AS rent_arrears,
                 COALESCE(p.balance_after_payments, 0) AS arrears,
-                (
-                    SELECT bc.amount AS commission
+                (SELECT bc.amount AS commission
                     FROM leo_building_commission bc
                     WHERE bc.building_id = b.id
-                      AND bc.unit_type_id = ut.id
-                )                                     AS commission_percent,
-                (
-                    SELECT COALESCE(SUM(pm.amount), 0)
+                      AND bc.unit_type_id = ut.id) AS commission_percent,
+                (SELECT COALESCE(SUM(pm.amount), 0)
                     FROM leo_payment pm
-                    WHERE EXTRACT(MONTH FROM pm.date_of_payment) = %(month)s
-                      AND EXTRACT(YEAR FROM pm.date_of_payment) = %(year)s
-                      AND pm.tenant_id = t.id
-                )                                     AS amount_banked,
+                    WHERE CAST(pm.month AS INTEGER) = %(month)s
+                      AND CAST(pm.year AS INTEGER) = %(year)s
+                      AND pm.tenant_id = t.id) AS amount_banked,
                 COALESCE(t.total_payable_deposit, 0)  AS deposit_paid
 FROM leo_tenant t
          INNER JOIN leo_building b ON
@@ -113,16 +107,19 @@ FROM leo_tenant t
          INNER JOIN leo_unit_type ut ON
     u.unit_type_id = ut.id
          LEFT JOIN leo_payment p ON
-        p.tenant_id = t.id AND EXTRACT(MONTH FROM p.date_of_payment) = %(month)s  AND EXTRACT(YEAR FROM p.date_of_payment) = %(year)s
-WHERE b.id = %(building_id)s
-  AND (EXTRACT(MONTH FROM t.joined_on) <= %(month)s AND (EXTRACT(YEAR FROM t.joined_on) <= %(year)s))
-  AND (
-        (EXTRACT(MONTH FROM t.terminated_on) = %(month)s AND EXTRACT(YEAR FROM t.terminated_on) = %(year)s)
-        OR t.terminated_on is null
-    );
+        p.tenant_id = t.id AND CAST(p.month AS INTEGER) = %(month)s  AND CAST(p.year AS INTEGER) = %(year)s
+    WHERE b.id = %(building_id)s
+      AND t.joined_on <= %(end_month)s
+      AND ((t.terminated_on >= %(start_month)s AND t.terminated_on <= %(end_month)s) OR t.terminated_on is null);
         """
         self.env.cr.execute(sql_query, {'month': int(self.month),
                                         'year': int(self.year),
+                                        'end_month': "{}-{}-{}".format(self.year, self.month,
+                                                                       calendar.monthrange(int(self.year),
+                                                                                           int(self.month))[1]),
+                                        'start_month': "{}-{}-{}".format(self.year, self.month,
+                                                                         calendar.monthrange(int(self.year),
+                                                                                             int(self.month))[0]),
                                         'building_id': self.building_id.id})
         return self.env.cr.dictfetchall()
 
