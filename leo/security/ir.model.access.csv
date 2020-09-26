@@ -18,3 +18,4 @@ access_company,res.company,base.model_res_company,leo_manager,1,1,0,0
 access_invoice,leo.invoice,model_leo_invoice,leo_manager,1,1,1,1
 access_invoice_particular,leo.invoice.particular,model_leo_invoice_particular,leo_manager,1,1,1,1
 access_leo_invoice_payment,leo.invoice.payment,model_leo_invoice_payment,leo_manager,1,1,1,1
+access_leo_expense_categories,leo.expense.category,model_leo_expense_category,leo_manager,1,1,1,1

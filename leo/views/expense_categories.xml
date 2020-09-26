@@ -1,0 +1,67 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="expense_categories_search">
+            <field name="name">Expense Categories search</field>
+            <field name="model">leo.expense.category</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <search>
+                    <field name="name"/>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="expense_categories_list">
+            <field name="name">expense_categories list</field>
+            <field name="model">leo.expense.category</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Expense Categories" limit="20">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="expense_categories_form">
+            <field name="name">Expense Categories form</field>
+            <field name="model">leo.expense.category</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <form string="Payment form">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="description"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="expense_categories_list_action">
+            <field name="name">Expense Categories</field>
+            <field name="res_model">leo.expense.category</field>
+            <field name="view_mode">tree,form,activity</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add expense categories details here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Expense Categories"
+                  id="main_expense_categories_menu"
+                  parent="contacts.res_partner_menu_config"
+                  sequence="100"
+                  action="expense_categories_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>

@@ -14,3 +14,4 @@ from . import monthly_income
 from . import let_income
 from . import companies
 from . import invoice
+from . import expense
