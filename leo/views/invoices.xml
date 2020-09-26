@@ -9,6 +9,9 @@
                 <search>
                     <field name="number"/>
                     <field name="contact_id"/>
+                    <filter string="Late Invoices"
+                            name="late"
+                            domain="[('due_date', '&lt;=', time.strftime('%Y-%m-%d'))]"/>
                     <filter name="filter_date" date="date" string="Date" default_period="this_month"/>
                     <filter name="filter_due_date" date="due_date" string="Due Date" default_period="this_month"/>
                 </search>
@@ -27,6 +30,8 @@
                     <field name="date"/>
                     <field name="due_date"/>
                     <field name="total" sum="Total"/>
+                    <field name="paid" sum="Paid"/>
+                    <field name="balance" sum="Balance"/>
                     <field name="create_uid"/>
                     <field name="create_date"/>
                 </tree>
@@ -41,17 +46,17 @@
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Payment form">
                     <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="open_invoice_payments" type="object" class="oe_stat_button" icon="fa-money">
+                                <field name="payments_count" string="Payments" widget="statinfo"/>
+                            </button>
+                        </div>
                         <group>
                             <group>
                                 <field name="number"/>
                             </group>
-                        </group>
-                        <group>
                             <group>
                                 <field name="contact_id"/>
-                            </group>
-                            <group>
-                                <field name="tax_percentage"/>
                             </group>
                         </group>
                         <group>
@@ -72,15 +77,17 @@
                                             />
                                         </control>
                                         <field name="name"/>
-                                        <field name="quantity"/>
-                                        <field name="unit_price"/>
                                         <field name="amount"/>
+                                        <field name="tax_percentage"/>
+                                        <field name="tax_amount"/>
+                                        <field name="final_amount"/>
                                     </tree>
                                 </field>
                                 <group class="oe_subtotal_footer">
                                     <field name="amount_before_tax"/>
                                     <field name="total_tax"/>
                                     <field name="total" class="oe_subtotal_footer_separator"/>
+                                    <field name="balance" style="margin-top: 10px"/>
                                 </group>
                             </page>
                             <page name="message" string="Message">

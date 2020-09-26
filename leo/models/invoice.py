@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from odoo import models, fields, api
 
 
@@ -13,13 +15,29 @@ class Invoice(models.Model):
     date = fields.Date(required=True)
     due_date = fields.Date()
     message = fields.Html()
-    tax_percentage = fields.Float(default=lambda self: self.env.company.tax_percentage)
     particular_ids = fields.One2many('leo.invoice.particular', 'invoice_id', 'Particulars')
     payment_ids = fields.One2many('leo.invoice.payment', 'invoice_id', 'Payments')
+    payments_count = fields.Integer(string='Payments', compute='_get_payments_count', store=True, )
     amount_before_tax = fields.Float(store=True, readonly=True, compute='_get_totals')
     total_tax = fields.Float(store=True, readonly=True, compute='_get_totals')
     total = fields.Float(store=True, readonly=True, compute='_get_totals')
-    balance = fields.Float(store=True, readonly=True, compute='_get_totals')
+    balance = fields.Float(store=True, readonly=True, compute='_get_payment_balance')
+    paid = fields.Float(store=True, readonly=True, compute='_get_payment_balance')
+
+    @api.depends('payment_ids')
+    def _get_payments_count(self):
+        for record in self:
+            record.payments_count = len(record.payment_ids)
+
+    def open_invoice_payments(self):
+        return {
+            'name': "Invoice Payments",
+            'view_mode': 'tree,form',
+            'res_model': 'leo.invoice.payment',
+            'view_id': False,
+            'type': 'ir.actions.act_window',
+            'domain': [('invoice_id', '=', self.id)],
+        }
 
     @api.depends('particular_ids')
     def _get_totals(self):
@@ -27,8 +45,8 @@ class Invoice(models.Model):
             amount_before_tax, total_tax, total = 0, 0, 0
             for particular in record.particular_ids:
                 amount_before_tax += particular.amount
-                total_tax += particular.amount * (record.tax_percentage / 100)
-                total += particular.amount * (1 + (record.tax_percentage / 100))
+                total_tax += particular.tax_amount
+                total += particular.final_amount
             record.amount_before_tax = amount_before_tax
             record.total_tax = total_tax
             record.total = total
@@ -38,7 +56,9 @@ class Invoice(models.Model):
         for record in self:
             total_paid = 0
             for payment in record.payment_ids:
-                pass
+                total_paid += payment.amount
+            record.paid = total_paid
+            record.balance = record.total - total_paid
 
 
 class Particular(models.Model):
@@ -47,15 +67,15 @@ class Particular(models.Model):
 
     invoice_id = fields.Many2one('leo.invoice', string='Invoice')
     name = fields.Char(required=True, string='Description')
-    quantity = fields.Float(required=True)
-    unit_price = fields.Float(required=True)
-    amount = fields.Float()
+    amount = fields.Float(required=True)
+    final_amount = fields.Float(required=True, string='Total')
+    tax_amount = fields.Float(readonly=True)
+    tax_percentage = fields.Float()
 
-    @api.onchange('quantity', 'unit_price')
+    @api.onchange('amount', 'tax_percentage')
     def _onchange_tenant(self):
-        if self.unit_price and self.quantity:
-            total = self.quantity * self.unit_price
-            self.amount = total * (1 + (self.invoice_id.tax_percentage / 100))
+        self.tax_amount = self.amount * (self.tax_percentage / 100)
+        self.final_amount = self.amount * (1 + (self.tax_percentage / 100))
 
 
 class InvoicePayment(models.Model):
@@ -66,14 +86,25 @@ class InvoicePayment(models.Model):
     invoice_id = fields.Many2one('leo.invoice', 'Invoice', required=True)
     contact_id = fields.Many2one('res.partner', 'Contact', required=True)
     amount = fields.Float(required=True, help="Amount paid")
-    date = fields.Float(required=True, string='Date of Payment')
+    date = fields.Date(required=True, string='Date of Payment')
     invoice_total = fields.Float(related='invoice_id.total', readonly=True, string='Invoice Total')
     balance = fields.Float(readonly=True, store=True, compute='_get_balance')
     show_invoice = fields.Boolean(default=False)
 
+    @api.onchange('invoice_id')
+    def _onchange_invoice_id(self):
+        if not self.contact_id and self.invoice_id:
+            self.invoice_id = None
+            return {
+                'warning': {'title': "Warning", 'message': "You need to select the contact first!",
+                            'type': 'notification'},
+            }
+        self.amount = self.invoice_id.balance
+
     @api.onchange('contact_id')
     def _onchange_contact_id(self):
         if self.contact_id:
+            self.invoice_id = None
             return {'domain': {'invoice_id': [('contact_id', '=', self.contact_id.id)]}}
 
     @api.depends('invoice_id', 'amount')
