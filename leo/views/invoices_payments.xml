@@ -10,6 +10,12 @@
                     <field name="invoice_id"/>
                     <field name="contact_id"/>
                     <filter name="filter_date" date="date" string="Date of Payment" default_period="this_month"/>
+                    <filter string="Contact" name="contact_id" domain="[]"
+                            context="{'group_by': 'contact_id'}"/>
+                    <filter string="Invoice" name="invoice_id" domain="[]"
+                            context="{'group_by': 'invoice_id'}"/>
+                    <filter string="Date" name="date" domain="[]"
+                            context="{'group_by': 'date'}"/>
                 </search>
             </field>
         </record>
@@ -75,7 +81,7 @@
         <record model="ir.actions.act_window" id="invoice_payments_list_action">
             <field name="name">Invoice Payments</field>
             <field name="res_model">leo.invoice.payment</field>
-            <field name="view_mode">tree,form,activity</field>
+            <field name="view_mode">tree,form,graph,activity</field>
             <field name="help" type="html">
                 <p class="o_view_nocontent_smiling_face">You can add invoices payments here
                 </p>

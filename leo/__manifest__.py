@@ -55,7 +55,8 @@
         'views/valuation.xml',
         'views/invoices.xml',
         'views/invoices_payments.xml',
-        'views/expense_categories.xml'
+        'views/expense_categories.xml',
+        'views/expenses.xml',
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode
