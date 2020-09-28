@@ -3,6 +3,20 @@ from datetime import datetime
 from odoo import models, fields, api
 
 
+class ContactBillTo(models.Model):
+    _name = 'leo.contacts.billto'
+    _description = 'Contacts Bill To'
+
+    line = fields.Char(required=True)
+    contact_id = fields.Many2one('res.partner', string='Contact')
+
+
+class Contact(models.Model):
+    _inherit = 'res.partner'
+
+    bill_to_ids = fields.One2many('leo.contacts.billto', 'contact_id', 'Bill To')
+
+
 class Invoice(models.Model):
     _name = 'leo.invoice'
     _description = 'Invoice'

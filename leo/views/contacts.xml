@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <record id="view_partner_form2" model="ir.ui.view">
+            <field name="name">res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <!-- find field description and add the field
+                     idea_ids after it -->
+                <xpath expr="//page[1]" position="after">
+                    <page string="Bill To">
+                        <field name="bill_to_ids">
+                            <tree editable="bottom">
+                                <field name="line"/>
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
