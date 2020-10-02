@@ -5,6 +5,7 @@
                 id="payment_per_month"
                 string="Payments per Month"
                 model="leo.building"
+                menu="False"
                 report_type="qweb-pdf"
                 name="leo.payments_per_month_report"
                 file="leo.payments_per_month_report"/>

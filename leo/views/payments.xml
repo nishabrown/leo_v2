@@ -56,6 +56,11 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Payment form">
+                    <header>
+                        <button name="%(leo.print_receipts)d"
+                                class="oe_highlight" string="Print Receipt"
+                                type="action"/>
+                    </header>
                     <sheet>
                         <group>
                             <group>
