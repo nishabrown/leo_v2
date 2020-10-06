@@ -1,0 +1,34 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="branches_list">
+            <field name="name">Branches list</field>
+            <field name="model">leo.business.branch</field>
+            <field name="priority" eval="1"/>
+            <field name="arch" type="xml">
+                <!-- view content: <form>, <tree>, <graph>, ... -->
+                <tree string="Branches">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="branches_list_action">
+            <field name="name">Branches</field>
+            <field name="res_model">leo.business.branch</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">You can add different branches to your business here
+                </p>
+            </field>
+        </record>
+
+
+        <!-- top level menu: no parent -->
+        <menuitem name="Branches"
+                  id="main_branches_menu"
+                  parent="business_menu"
+                  sequence="2"
+                  action="branches_list_action"
+                  groups="leo_manager"/>
+    </data>
+</odoo>

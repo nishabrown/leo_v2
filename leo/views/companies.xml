@@ -5,8 +5,12 @@
                   id="business_menu"
                   sequence="7"
                   web_icon="leo,static/description/buildings.png"
-                  action="base.action_res_company_form"
                   groups="leo_manager"/>
+        <menuitem name="Business Details"
+                  id="business_details"
+                  parent="business_menu"
+                  sequence="1"
+                  action="base.action_res_company_form"/>
 
         <record id="view_company_tree2" model="ir.ui.view">
             <field name="name">res.company.tree</field>
@@ -33,7 +37,7 @@
                 </xpath>
             </field>
         </record>
-        
+
         <record id="base.action_res_company_form" model="ir.actions.act_window">
             <field name="name">Business</field>
         </record>
