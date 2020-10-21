@@ -9,6 +9,7 @@
                 <search>
                     <field name="invoice_id"/>
                     <field name="contact_id"/>
+                    <field name="branch_id"/>
                     <filter name="filter_date" date="date" string="Date of Payment" default_period="this_month"/>
                     <filter string="Contact" name="contact_id" domain="[]"
                             context="{'group_by': 'contact_id'}"/>
@@ -16,6 +17,7 @@
                             context="{'group_by': 'invoice_id'}"/>
                     <filter string="Date" name="date" domain="[]"
                             context="{'group_by': 'date'}"/>
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>

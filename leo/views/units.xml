@@ -10,6 +10,7 @@
                     <field name="name"/>
                     <field name="unit_type_id"/>
                     <field name="building_id"/>
+                    <field name="branch_id"/>
                     <filter string="Commercial Units"
                             name="commercial_unit"
                             domain="[('commercial', '=', True)]"
@@ -27,6 +28,7 @@
                             domain="[('active_tenant_id', '!=', None), ('active_tenant_id', '!=', 0)]"
                             help="Occupied Units"/>
                     <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>

@@ -75,6 +75,7 @@ class Tenant(models.Model):
 
     terminated = fields.Boolean(compute='_get_terminated')
     migration = fields.Boolean(default=False)
+    branch_id = fields.Many2one('leo.business.branch', related='building_id.branch_id', store=True)
 
     def _get_payment_count(self):
         count = self.env['leo.payment'].search_count([('tenant_id', '=', self.id)])

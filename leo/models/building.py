@@ -38,6 +38,7 @@ class Building(models.Model):
     building_commission_ids = fields.One2many('leo.building.commission', 'building_id', 'Commissions')
     let_income_ids = fields.One2many('leo.let.income', 'building_id', 'Let Income')
     unit_ids = fields.One2many('leo.unit', 'building_id', string='Units')
+    branch_id = fields.Many2one('leo.business.branch', 'Branch')
 
     units_count = fields.Integer(
         string='Units', compute='_get_units_count', store=True,

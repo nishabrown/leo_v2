@@ -42,6 +42,7 @@ class Payment(models.Model):
 
     time = fields.Char(string="Month", help="This is month name + year")
     period = fields.Char(string="Period")
+    branch_id = fields.Many2one('leo.business.branch', related='tenant_id.branch_id', store=True)
 
     def name_get(self):
         res = []

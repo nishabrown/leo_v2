@@ -19,3 +19,4 @@ class Expense(models.Model):
     category_id = fields.Many2one('leo.expense.category', 'Expense Category', required=True)
     date = fields.Date(required=True)
     narration = fields.Text(help='Extra details about the expense')
+    branch_id = fields.Many2one('leo.business.branch', 'Branch')

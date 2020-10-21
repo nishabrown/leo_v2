@@ -25,6 +25,7 @@ class MonthlyIncome(models.Model):
     building_id = fields.Many2one('leo.building', required=True, string='Building')
 
     time = fields.Char()
+    branch_id = fields.Many2one('leo.business.branch', related='building_id.branch_id', store=True)
 
     def name_get(self):
         res = []

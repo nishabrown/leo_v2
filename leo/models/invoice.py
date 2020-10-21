@@ -15,6 +15,7 @@ class Contact(models.Model):
     _inherit = 'res.partner'
 
     bill_to_ids = fields.One2many('leo.contacts.billto', 'contact_id', 'Bill To')
+    branch_id = fields.Many2one('leo.business.branch', 'Branch')
 
 
 class Invoice(models.Model):
@@ -37,6 +38,7 @@ class Invoice(models.Model):
     total = fields.Float(store=True, readonly=True, compute='_get_totals')
     balance = fields.Float(store=True, readonly=True, compute='_get_payment_balance')
     paid = fields.Float(store=True, readonly=True, compute='_get_payment_balance')
+    branch_id = fields.Many2one('leo.business.branch', related='contact_id.branch_id', store=True)
 
     @api.depends('payment_ids')
     def _get_payments_count(self):
@@ -104,6 +106,7 @@ class InvoicePayment(models.Model):
     invoice_total = fields.Float(related='invoice_id.total', readonly=True, string='Invoice Total')
     balance = fields.Float(readonly=True, store=True, compute='_get_balance')
     show_invoice = fields.Boolean(default=False)
+    branch_id = fields.Many2one('leo.business.branch', related='contact_id.branch_id', store=True)
 
     @api.onchange('invoice_id')
     def _onchange_invoice_id(self):

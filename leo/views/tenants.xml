@@ -9,6 +9,7 @@
                 <search>
                     <field name="name"/>
                     <field name="building_id"/>
+                    <field name="branch_id"/>
                     <field name="unit_id"/>
                     <field name="email"/>
                     <field name="id_no"/>
@@ -26,6 +27,7 @@
                     <filter name="filter_request_to_terminate" date="request_to_terminate"
                             string="Requested to Terminate On"
                             default_period="this_month"/>
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>

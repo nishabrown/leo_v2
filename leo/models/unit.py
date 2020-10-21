@@ -18,6 +18,7 @@ class Unit(models.Model):
     active_tenant_name = fields.Char(string='Current Tenant')
     status = fields.Char(compute='_compute_status')
     commercial = fields.Boolean(default=False)
+    branch_id = fields.Many2one('leo.business.branch', related='building_id.branch_id', store=True)
 
     def name_get(self):
         res = []

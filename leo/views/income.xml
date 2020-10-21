@@ -8,6 +8,7 @@
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <search>
                     <field name="building_id"/>
+                    <field name="branch_id"/>
                     <field name="month_name"/>
                     <field name="year"/>
                     <filter string="Building" name="building_id" domain="[]" context="{'group_by': 'building_id'}"/>
@@ -15,6 +16,7 @@
                     <filter string="Year" name="year" domain="[]" context="{'group_by': 'year'}"/>
                     <filter string="Date Of Payment" name="date_of_payment" domain="[]"
                             context="{'group_by': 'date_of_payment'}"/>
+                    <filter string="Branch" name="branch_id" domain="[]" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>

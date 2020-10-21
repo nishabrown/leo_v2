@@ -9,6 +9,7 @@
                 <search>
                     <field name="number"/>
                     <field name="contact_id"/>
+                    <field name="branch_id"/>
                     <filter string="Late Invoices"
                             name="late"
                             domain="[('due_date', '&lt;=', time.strftime('%Y-%m-%d'))]"/>
@@ -18,6 +19,7 @@
                             context="{'group_by': 'due_date'}"/>
                     <filter name="filter_date" date="date" string="Date" default_period="this_month"/>
                     <filter name="filter_due_date" date="due_date" string="Due Date" default_period="this_month"/>
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>

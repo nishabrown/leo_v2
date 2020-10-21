@@ -9,12 +9,14 @@
                 <search>
                     <field name="name"/>
                     <field name="category_id"/>
+                    <field name="branch_id"/>
                     <filter string="Expense Category" name="tenant_id" domain="[]"
                             context="{'group_by': 'category_id'}"/>
                     <filter name="filter_date" date="date" string="Date"
                             default_period="this_month"/>
                     <filter string="Date" name="date" domain="[]"
                             context="{'group_by': 'date'}"/>
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'branch_id'}"/>
                 </search>
             </field>
         </record>
@@ -30,6 +32,7 @@
                     <field name="date"/>
                     <field name="amount" sum="Amount"/>
                     <field name="category_id"/>
+                    <field name="branch_id"/>
                 </tree>
             </field>
         </record>
@@ -46,6 +49,7 @@
                             <group>
                                 <field name="name"/>
                                 <field name="date"/>
+                                <field name="branch_id"/>
                             </group>
                             <group>
                                 <field name="category_id"/>
