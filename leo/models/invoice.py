@@ -3,6 +3,10 @@ from datetime import datetime
 from odoo import models, fields, api
 
 
+def daily_transactions(env, date, branch_id):
+    return env['leo.daily_transactions'].search([('date', '=', date), ('branch_id.id', '=', branch_id)], limit=1)
+
+
 class ContactBillTo(models.Model):
     _name = 'leo.contacts.billto'
     _description = 'Contacts Bill To'
@@ -97,6 +101,7 @@ class Particular(models.Model):
 class InvoicePayment(models.Model):
     _name = 'leo.invoice.payment'
     _description = 'Invoice Payment'
+    _order = "date desc"
     _inherit = ['mail.activity.mixin', 'mail.thread.cc']
 
     invoice_id = fields.Many2one('leo.invoice', 'Invoice', required=True)
@@ -107,6 +112,56 @@ class InvoicePayment(models.Model):
     balance = fields.Float(readonly=True, store=True, compute='_get_balance')
     show_invoice = fields.Boolean(default=False)
     branch_id = fields.Many2one('leo.business.branch', related='contact_id.branch_id', store=True)
+
+    def name_get(self):
+        res = []
+        for field in self:
+            res.append((field.id, 'Invoice No.%s payment' % (
+                field.invoice_id.number)))
+        return res
+
+    @api.model
+    def create(self, vals_list):
+        res = super(InvoicePayment, self).create(vals_list=vals_list)
+        daily_record = daily_transactions(self.env, res.date, res.branch_id.id if res.branch_id else None)
+        if daily_record:
+            daily_record.payments += res.amount
+            daily_record.gross_profit = daily_record.payments - daily_record.expenses
+        else:
+            self.env['leo.daily_transactions'].create({
+                'date': res.date,
+                'payments': res.amount,
+                'gross_profit': res.amount,
+                'branch_id': res.branch_id.id if res.branch_id else None
+            })
+        return res
+
+    def write(self, vals):
+        daily_record = daily_transactions(self.env, self.date, self.branch_id.id if self.branch_id else None)
+        if daily_record:
+            daily_record.payments -= self.amount
+            daily_record.gross_profit = daily_record.payments - daily_record.expenses
+        res = super(InvoicePayment, self).write(vals)
+        if daily_record:
+            daily_record.payments += self.amount
+            daily_record.gross_profit = daily_record.payments - daily_record.expenses
+        else:
+            self.env['leo.daily_transactions'].create({
+                'date': self.date,
+                'payments': self.amount,
+                'gross_profit': self.amount,
+                'branch_id': self.branch_id.id if self.branch_id else None
+            })
+        return res
+
+    def unlink(self):
+        for record in self:
+            daily_record = daily_transactions(self.env, record.date, record.branch_id.id if record.branch_id else None)
+            if daily_record:
+                daily_record.payments -= record.amount
+                daily_record.gross_profit = daily_record.payments - daily_record.expenses
+        res = super(InvoicePayment, self).unlink()
+        return res
 
     @api.onchange('invoice_id')
     def _onchange_invoice_id(self):

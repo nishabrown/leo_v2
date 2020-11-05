@@ -15,3 +15,4 @@ from . import let_income
 from . import companies
 from . import invoice
 from . import expense
+from . import daily_transactions

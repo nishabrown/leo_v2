@@ -22,3 +22,4 @@ access_leo_expense_categories,leo.expense.category,model_leo_expense_category,le
 access_leo_expense,leo.expense,model_leo_expense,leo_manager,1,1,1,1
 access_leo_contacts_billto,leo.contacts.billto,model_leo_contacts_billto,leo_manager,1,1,1,1
 access_leo_business_branch,leo.business.branch,model_leo_business_branch,leo_manager,1,1,1,1
+access_leo_daily_transactions,leo.transactions,model_leo_daily_transactions,leo_manager,1,1,1,1

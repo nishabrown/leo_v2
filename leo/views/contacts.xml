@@ -23,7 +23,7 @@
                 <!-- find field description and add the field
                      idea_ids after it -->
                 <xpath expr="//field[@name='type']" position="before">
-                    <field name="branch_id"/>
+                    <field name="branch_id" required="1"/>
                 </xpath>
                 <xpath expr="//page[1]" position="after">
                     <page string="Bill To">
