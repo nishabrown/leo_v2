@@ -58,7 +58,8 @@
         'views/expense_categories.xml',
         'views/expenses.xml',
         'views/contacts.xml',
-        'views/branches.xml'
+        'views/branches.xml',
+        'reports/invoice_qweb.xml'
     ],
     'qweb': ['static/src/xml/main_template.xml'],
     # only loaded in demonstration mode

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from odoo import models, fields, api
+from odoo import models, fields, api, http
 
 
 def daily_transactions(env, date, branch_id):
@@ -58,6 +58,19 @@ class Invoice(models.Model):
             'type': 'ir.actions.act_window',
             'domain': [('invoice_id', '=', self.id)],
         }
+
+    def preview_invoice(self):
+        return {
+            "type": "ir.actions.act_url",
+            "url": "/preview-invoice/{}".format(self.id),
+            "target": "self",
+        }
+
+    def print_invoice(self):
+        data = {
+            'model': 'leo.invoice'
+        }
+        return self.env.ref('leo.invoice_pdf_report').with_context(landscape=True).report_action(self, data=data)
 
     @api.depends('particular_ids')
     def _get_totals(self):

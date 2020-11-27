@@ -51,6 +51,14 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Payment form">
+                    <header>
+                        <button name="print_invoice"
+                                class="oe_highlight" string="Print Invoice"
+                                type="object"/>
+                        <button name="preview_invoice"
+                                string="Preview Invoice"
+                                type="object"/>
+                    </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
                             <button name="open_invoice_payments" type="object" class="oe_stat_button" icon="fa-money">

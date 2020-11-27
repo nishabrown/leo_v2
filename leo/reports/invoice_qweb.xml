@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <report
+            id="invoice_pdf_report"
+            string="Invoice"
+            menu="False"
+            model="leo.invoice"
+            report_type="qweb-pdf"
+            name="leo.invoice_pdf"
+            file="leo.invoice_pdf"
+    />
+
+    <template id="invoice_pdf">
+        <t t-call="web.html_container">
+            <h5>Inside html container</h5>
+        </t>
+    </template>
+</odoo>
