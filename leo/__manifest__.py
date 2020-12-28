@@ -16,7 +16,7 @@
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'web', 'mail', 'smile_audit', 'muk_web_theme', 'odoo-debrand', 'board', 'odoo_web_login',
-                'web_tree_many2one_clickable', 'web_notify', 'auth_session_timeout',
+                'web_tree_many2one_clickable', 'web_notify',
                 'disable_odoo_online', 'website', 'contacts'],
 
     # always loaded
