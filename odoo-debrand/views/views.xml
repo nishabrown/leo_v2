@@ -15,7 +15,7 @@
                 <title t-esc="title or 'Odoo'"/>
                 <link type="image/x-icon" rel="shortcut icon" t-att-href="x_icon or '/web/static/src/img/favicon.ico'"/>
 
-                <script type="text/javascript">
+                <script type="text/javascript" id="web.layout.odooscript">
                     var odoo = {
                     csrf_token: "<t t-esc="request.csrf_token(None)"/>",
                     debug: "<t t-esc="debug"/>",
