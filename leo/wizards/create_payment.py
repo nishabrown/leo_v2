@@ -35,7 +35,7 @@ class Payment(models.TransientModel):
             for tenant in tenants:
                 if tenant.terminated_on:
                     self.env.user.notify_danger(
-                        message='Can add payment for because {} has been terminated'.format(tenant.name),
+                        message='Can\'t add payment for {} because they have been terminated'.format(tenant.name),
                         sticky=True)
                     return False
                 self.env['leo.payment'].create({

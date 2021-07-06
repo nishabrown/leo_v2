@@ -12,7 +12,7 @@ TYPES = [
     ('fine', 'Fine'),
     ('lease_agreement_fee', 'Lease Agreement Fee'),
 ]
-
+API_URL = 'https://legacy.leo-realtors.co.ke'
 
 class Payment(models.Model):
     _name = 'leo.payment'
@@ -149,9 +149,9 @@ class Payment(models.Model):
                     'total': total,
                     'payments': current_payments
                 })
-        response = requests.post('https://legacy.leo-realtors.co.ke/api/print-receipt', json=receipts)
+        response = requests.post('{}/api/print-receipt'.format(API_URL), json=receipts)
         return {
             "type": "ir.actions.act_url",
-            "url": "https://legacy.leo-realtors.co.ke/api/download-receipt/{}".format(response.json()),
+            "url": "{}/api/download-receipt/{}".format(API_URL,response.json()),
             "target": "new",
         }
