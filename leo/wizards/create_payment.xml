@@ -9,12 +9,12 @@
                     <group>
                         <field name="amount"/>
                         <field name="month" widget="selection"/>
-                        <field name="date_of_payment"/>
+                        <field name="year"/>
                     </group>
                     <group>
                         <field name="type"/>
                         <field name="balance_after_payments"/>
-                        <field name="year"/>
+                        <field name="date_of_payment"/>
                     </group>
                 </group>
                 <footer>

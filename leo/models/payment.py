@@ -12,7 +12,8 @@ TYPES = [
     ('fine', 'Fine'),
     ('lease_agreement_fee', 'Lease Agreement Fee'),
 ]
-API_URL = 'https://legacy.leo-realtors.co.ke'
+API_URL = 'http://127.0.0.1:8000'
+
 
 class Payment(models.Model):
     _name = 'leo.payment'
@@ -114,7 +115,7 @@ class Payment(models.Model):
         else:
             building.income_payment_balance = building.income_payment_balance - commission
 
-    def print_receipts(self):
+    def prepare_receipts(self):
         payment_ids_to_print = []
         receipts = []
         for receipt in self:
@@ -147,11 +148,28 @@ class Payment(models.Model):
                     })
                 receipts.append({
                     'total': total,
-                    'payments': current_payments
+                    'payments': current_payments,
+                    'tenant_name': current_payments[0]['tenant_name'],
+                    'from_month_name': current_payments[0]['from_month_name'],
+                    'from_year': current_payments[0]['from_year'],
+                    'to_month_name': current_payments[0]['to_month_name'],
+                    'to_year': current_payments[0]['to_year'],
+                    'month_name': current_payments[0]['month_name'],
+                    'year': current_payments[0]['year'],
                 })
+        return receipts
+
+    def print_receipts_individually(self):
+        receipts = self.prepare_receipts()
+        response = requests.post('{}/api/print-individual-receipts'.format(API_URL), json=receipts)
+        print(response.json())
+        return
+
+    def print_receipts(self):
+        receipts = self.prepare_receipts()
         response = requests.post('{}/api/print-receipt'.format(API_URL), json=receipts)
         return {
             "type": "ir.actions.act_url",
-            "url": "{}/api/download-receipt/{}".format(API_URL,response.json()),
+            "url": "{}/api/download-receipt/{}".format(API_URL, response.json()),
             "target": "new",
         }

@@ -70,13 +70,13 @@
                                 <field name="tenant_id"/>
                                 <field name="amount"/>
                                 <field name="month" widget="selection"/>
-                                <field name="date_of_payment"/>
+                                <field name="year"/>
                                 <field name="commercial" invisible="1"/>
                             </group>
                             <group>
                                 <field name="type"/>
                                 <field name="balance_after_payments"/>
-                                <field name="year"/>
+                                <field name="date_of_payment"/>
                                 <field name="create_uid" class="oe_read_only"/>
                             </group>
                         </group>
