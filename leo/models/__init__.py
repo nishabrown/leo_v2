@@ -16,3 +16,5 @@ from . import companies
 from . import invoice
 from . import expense
 from . import daily_transactions
+from . import partner
+from . import users
