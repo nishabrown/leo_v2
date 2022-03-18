@@ -8,6 +8,20 @@
                   action="base.action_res_users"
                   groups="leo_manager"/>
 
+        <record id="view_users_form_mail_update" model="ir.ui.view">
+            <field name="name">res.users.form.mail</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="mail.view_users_form_mail"/>
+            <field name="arch" type="xml">
+                <field name="notification_type" position="replace">
+                </field>
+                <field name="alias_id" position="replace">
+                </field>
+                <field name="alias_contact" position="replace">
+                </field>
+            </field>
+        </record>
+
         <record id="view_users_form2" model="ir.ui.view">
             <field name="name">res.users.form</field>
             <field name="model">res.users</field>
@@ -17,9 +31,19 @@
                      idea_ids after it -->
                 <xpath expr="//group[@groups='base.group_no_one']" position="replace">
                 </xpath>
+                <xpath expr="//group[@name='preferences']" position="replace">
+
+                </xpath>
                 <xpath expr="//page[@name='access_rights']" position="replace">
 
                 </xpath>
+                <xpath expr="//page[@name='test_web_notify']" position="replace">
+
+                </xpath>
+                <field name="signature" position="replace">
+                    <field name="active" invisible="1"/>
+                    <field name="role" widget="radio"/>
+                </field>
             </field>
         </record>
     </data>
