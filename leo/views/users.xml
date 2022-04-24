@@ -37,9 +37,6 @@
                 <xpath expr="//page[@name='access_rights']" position="replace">
 
                 </xpath>
-                <xpath expr="//page[@name='test_web_notify']" position="replace">
-
-                </xpath>
                 <field name="signature" position="replace">
                     <field name="active" invisible="1"/>
                     <field name="role" widget="radio"/>

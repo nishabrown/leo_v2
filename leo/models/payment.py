@@ -1,4 +1,5 @@
 import calendar
+import json
 import uuid
 
 import requests
@@ -162,8 +163,12 @@ class Payment(models.Model):
     def print_receipts_individually(self):
         receipts = self.prepare_receipts()
         response = requests.post('{}/api/print-individual-receipts'.format(API_URL), json=receipts)
-        print(response.json())
-        return
+        data = response.json()
+        return {
+            "type": "ir.actions.act_url",
+            "url": "{}/api/download-receipts/{}".format(API_URL, data['uuid']),
+            "target": "new",
+        }
 
     def print_receipts(self):
         receipts = self.prepare_receipts()

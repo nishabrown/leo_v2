@@ -6,6 +6,7 @@ RUN apt-get -y install software-properties-common
 RUN apt-get -y install python3
 RUN apt-get -y install python3-dev libxml2-dev libxslt1-dev libldap2-dev libsasl2-dev libtiff5-dev libjpeg8-dev libopenjp2-7-dev zlib1g-dev libfreetype6-dev liblcms2-dev libwebp-dev libharfbuzz-dev libfribidi-dev libxcb1-dev libpq-dev
 RUN apt-get -y install python3-pip
+RUN apt-get install --no-install-recommends -y postgresql-client
 RUN mkdir /app
 WORKDIR /app
 VOLUME /app
@@ -50,4 +51,5 @@ RUN pip3 install setuptools wheel Babel==2.6.0 \
                                   xlrd==1.1.0
 EXPOSE 8069
 EXPOSE 8071
-CMD [ "python3", "./odoo-bin", "--addons-path=addons,/mnt/addons", "-d leo", "--db_host=db", "--db_user=odoo", "--db_password=odoo"]
+EXPOSE 8072
+CMD [ "python3", "./odoo-bin", "--addons-path=addons,/mnt/addons", "-i base", "--db_host=db", "--db_user=odoo", "--db_password=odoo"]
