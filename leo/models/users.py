@@ -27,6 +27,42 @@ class ResUsers(models.Model):
     @api.model
     def create(self, values):
         user = super(ResUsers, self).create(values)
-        user.sidebar_type = 'large'
-        user.chatter_position = 'normal'
+        role = values['role']
+        if role == 'admin':
+            admin_group = self.env.ref('leo.leo_admin')
+            admin_group.write({
+                'users': [(4, user.id)]
+            })
+        else:
+            secretary_group = self.env.ref('leo.leo_secretary')
+            secretary_group.write({
+                'users': [(4, user.id)]
+            })
+        user.write({
+            'sidebar_type': 'large',
+            'chatter_position': 'normal'
+        })
         return user
+
+    def write(self, vals):
+        write_res = super(ResUsers, self).write(vals)
+        for user in self:
+            if 'role' in vals:
+                role = vals['role']
+                admin_group = self.env.ref('leo.leo_admin')
+                secretary_group = self.env.ref('leo.leo_secretary')
+                if role == 'admin':
+                    secretary_group.write({
+                        'users': [(3, user.id)]
+                    })
+                    admin_group.write({
+                        'users': [(4, user.id)]
+                    })
+                else:
+                    admin_group.write({
+                        'users': [(3, user.id)]
+                    })
+                    secretary_group.write({
+                        'users': [(4, user.id)]
+                    })
+        return write_res

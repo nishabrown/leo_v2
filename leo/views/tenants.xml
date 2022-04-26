@@ -38,7 +38,7 @@
             <field name="priority" eval="1"/>
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
-                <tree string="Tenants" limit="20">
+                <tree string="Tenants" limit="20" editable="top">
                     <field name="name"/>
                     <field name="commercial"/>
                     <field name="building_id"/>
@@ -46,6 +46,7 @@
                     <field name="rent_balance" sum="Total Rent Balance"/>
                     <field name="joined_on"/>
                     <field name="terminated_on"/>
+                    <button type="object" name="get_formview_action" string="Open"/>
                 </tree>
             </field>
         </record>

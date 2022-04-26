@@ -13,7 +13,7 @@ access_unit_occupation,leo.unit.occupation,model_leo_unit_occupation,leo_manager
 access_tenant_next_of_kin,leo.tenant.next_of_kin,model_leo_tenant_next_of_kin,leo_manager,1,1,1,1
 access_monthly_income,leo.monthly_income,model_leo_monthly_income,leo_manager,1,1,1,1
 access_let_income,leo.let.income,model_leo_let_income,leo_manager,1,1,1,1
-access_users,res.users,base.model_res_users,leo_manager,1,1,1,1
+access_users,res.users,base.model_res_users,leo_admin,1,1,1,1
 access_company,res.company,base.model_res_company,leo_manager,1,1,0,0
 access_partner,res.partner,base.model_res_partner,leo_manager,1,1,1,1
 access_invoice,leo.invoice,model_leo_invoice,leo_manager,1,1,1,1
@@ -22,5 +22,7 @@ access_leo_invoice_payment,leo.invoice.payment,model_leo_invoice_payment,leo_man
 access_leo_expense_categories,leo.expense.category,model_leo_expense_category,leo_manager,1,1,1,1
 access_leo_expense,leo.expense,model_leo_expense,leo_manager,1,1,1,1
 access_leo_contacts_billto,leo.contacts.billto,model_leo_contacts_billto,leo_manager,1,1,1,1
-access_leo_business_branch,leo.business.branch,model_leo_business_branch,leo_manager,1,1,1,1
+access_leo_business_branch,leo.business.branch,model_leo_business_branch,leo_admin,1,1,1,1
+access_leo_business_branch,leo.business.branch,model_leo_business_branch,leo_secretary,0,0,0,0
 access_leo_daily_transactions,leo.transactions,model_leo_daily_transactions,leo_manager,1,1,1,1
+"ir_model_access_audit_log_group_user","Audit Log User","smile_audit.model_audit_log","leo_admin",1,0,0,0

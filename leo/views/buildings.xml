@@ -49,6 +49,12 @@
             <field name="arch" type="xml">
                 <!-- view content: <form>, <tree>, <graph>, ... -->
                 <form string="Building form">
+                    <header>
+                        <button name="%(leo.clear_tenants_balances_action)d"
+                                class="oe_highlight" string="Clear Tenants Remaining Balances"
+                                groups="leo.leo_admin"
+                                type="action"/>
+                    </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
                             <button name="open_building_units" type="object" class="oe_stat_button" icon="fa-building">

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="clear_tenants_balances" model="ir.ui.view">
+        <field name="name">leo.building.form</field>
+        <field name="model">leo.building.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Clear Tenants Remaining Balances">
+                <group>
+                    <p>Are you sure you want to clear all the remaining tenant balances on this building?</p>
+                </group>
+                <footer>
+                    <button name="clear_balances" string="Yes" type="object" class="btn-primary"/>
+                    <button string="No" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="clear_tenants_balances_action"
+                name="Clear Tenants Remaining Balances"
+                binding_model="leo.building"
+                res_model="leo.building.wizard"
+                view_mode="form"
+                target="new"/>
+</odoo>

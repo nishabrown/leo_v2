@@ -3,4 +3,89 @@
         <field name="name">Leo / Manager</field>
         <field name="users" eval="[(4, ref('base.default_user'))]"/>
     </record>
+    <record id="leo_secretary" model="res.groups">
+        <field name="name">Leo / Secretary</field>
+    </record>
+    <record id="leo_admin" model="res.groups">
+        <field name="name">Leo / Admin</field>
+    </record>
+
+    <record id="leo_building" model="ir.rule">
+        <field name="name">Personal Buildings</field>
+        <field ref="model_leo_building" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_building_income_payments" model="ir.rule">
+        <field name="name">Building Income Payments</field>
+        <field ref="model_leo_building_income_payment" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_building_commission" model="ir.rule">
+        <field name="name">Building Commission</field>
+        <field ref="model_leo_building_commission" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_daily_transactions" model="ir.rule">
+        <field name="name">Daily Commission</field>
+        <field ref="model_leo_daily_transactions" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_expense" model="ir.rule">
+        <field name="name">Expense</field>
+        <field ref="model_leo_expense" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_unit" model="ir.rule">
+        <field name="name">Units</field>
+        <field ref="model_leo_unit" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_unit_occupation" model="ir.rule">
+        <field name="name">Unit Occupation</field>
+        <field ref="model_leo_unit_occupation" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_payment" model="ir.rule">
+        <field name="name">Payments</field>
+        <field ref="model_leo_payment" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_tenant_contact" model="ir.rule">
+        <field name="name">Tenants Contact</field>
+        <field ref="model_leo_tenant_contact" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_tenant" model="ir.rule">
+        <field name="name">Tenants</field>
+        <field ref="model_leo_tenant" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_tenant_monthly_rent" model="ir.rule">
+        <field name="name">Tenant Monthly Rent</field>
+        <field ref="model_leo_tenant_monthly_rent" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_tenant_next_of_kin" model="ir.rule">
+        <field name="name">Tenant Next of Kin</field>
+        <field ref="model_leo_tenant_next_of_kin" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
+    <record id="leo_monthly_income" model="ir.rule">
+        <field name="name">Monthly Income</field>
+        <field ref="model_leo_monthly_income" name="model_id"/>
+        <field name="domain_force">['|',('create_uid','=',user.id),('create_uid','=',False)]</field>
+        <field name="groups" eval="[(4, ref('leo.leo_secretary'))]"/>
+    </record>
 </odoo>

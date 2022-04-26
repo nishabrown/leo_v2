@@ -28,6 +28,7 @@
         'wizards/update_rent_due.xml',
         'wizards/terminate_tenant.xml',
         'wizards/print_receipt.xml',
+        'wizards/clear_tenants_balances.xml',
 
         'data/actions.xml',
         'views/management.xml',
